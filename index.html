@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lindsay Precast - Pipe and Hole Size Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .toolbar {
+            background-color: #f8f9fa;
+            padding: 15px 25px;
+            border-bottom: 2px solid #dee2e6;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #ced4da;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #2c5282;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .filter-group select {
+            padding: 8px 12px;
+            border: 2px solid #ced4da;
+            border-radius: 5px;
+            font-size: 14px;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .spreadsheet-container {
+            overflow-x: auto;
+            padding: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: linear-gradient(180deg, #e9ecef 0%, #dee2e6 100%);
+            color: #212529;
+            font-weight: 700;
+            text-align: left;
+            padding: 12px 15px;
+            border: 1px solid #adb5bd;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 15px;
+            border: 1px solid #dee2e6;
+            background-color: white;
+            transition: background-color 0.2s;
+        }
+
+        tr:hover td {
+            background-color: #f8f9fa;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafbfc;
+        }
+
+        tr:nth-child(even):hover td {
+            background-color: #f1f3f5;
+        }
+
+        .pipe-type {
+            font-weight: 600;
+            color: #1e3a5f;
+        }
+
+        .nominal-size {
+            font-weight: 600;
+            color: #2c5282;
+        }
+
+        .dimension {
+            font-family: 'Courier New', monospace;
+            color: #495057;
+        }
+
+        .hole-size {
+            font-weight: 600;
+            color: #0f5132;
+            background-color: #d1e7dd;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .info-section {
+            background-color: #e7f3ff;
+            padding: 20px 25px;
+            margin: 25px;
+            border-radius: 5px;
+            border-left: 4px solid #2c5282;
+        }
+
+        .info-section h3 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .info-section p {
+            color: #495057;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding: 20px 25px;
+            background-color: #f8f9fa;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c5282;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+            font-size: 16px;
+        }
+
+        .add-pipe-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .add-pipe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .modal-header h2 {
+            color: #1e3a5f;
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #6c757d;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .close-btn:hover {
+            color: #dc3545;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ced4da;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2c5282;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2c5282 0%, #1e3a5f 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .required {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+        }
+
+        .delete-btn:active {
+            transform: translateY(0);
+        }
+
+        .actions-cell {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease-out;
+            border-left: 4px solid;
+        }
+
+        .toast.success {
+            border-left-color: #28a745;
+        }
+
+        .toast.error {
+            border-left-color: #dc3545;
+        }
+
+        .toast.info {
+            border-left-color: #17a2b8;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast.success .toast-icon {
+            color: #28a745;
+        }
+
+        .toast.error .toast-icon {
+            color: #dc3545;
+        }
+
+        .toast.info .toast-icon {
+            color: #17a2b8;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #212529;
+            margin-bottom: 4px;
+        }
+
+        .toast-message {
+            font-size: 13px;
+            color: #6c757d;
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .toast-close:hover {
+            color: #212529;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .toast.removing {
+            animation: slideOut 0.3s ease-in forwards;
+        }
+
+        /* Confirm Delete Modal */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .confirm-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirm-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 90%;
+            animation: scaleIn 0.2s ease-out;
+        }
+
+        .confirm-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .confirm-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .confirm-header-text h3 {
+            color: #212529;
+            font-size: 20px;
+            margin: 0 0 5px 0;
+        }
+
+        .confirm-header-text p {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .confirm-body {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .confirm-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .confirm-detail:last-child {
+            border-bottom: none;
+        }
+
+        .confirm-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .confirm-value {
+            color: #212529;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lindsay Precast</h1>
+            <p>Pipe and Hole Size Guide - Comprehensive pipe dimensions and precast structure hole sizing reference</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search by pipe type, size, or dimension...">
+            </div>
+            <div class="filter-group">
+                <label for="pipeTypeFilter">Pipe Type:</label>
+                <select id="pipeTypeFilter">
+                    <option value="all">All Types</option>
+                    <option value="RCP B WALL">RCP B WALL</option>
+                    <option value="PVC (SEWER)">PVC (SEWER)</option>
+                    <option value="C900/C905">C900/C905</option>
+                    <option value="C905">C905</option>
+                    <option value="COPPER">COPPER</option>
+                    <option value="ADS/HDPE">ADS/HDPE</option>
+                    <option value="CI/DI">CI/DI</option>
+                    <option value="CONTECH A2000">CONTECH A2000</option>
+                    <option value="CONTECH DUROMAXX">CONTECH DUROMAXX</option>
+                </select>
+            </div>
+            <button class="add-pipe-btn" onclick="openAddPipeModal()">+ Add Pipe</button>
+        </div>
+
+        <div class="info-section">
+            <h3>📋 Hole Size Guidelines</h3>
+            <p><strong>Precast Structure Hole Sizing:</strong> The hole sizes shown are recommended for precast sanitary and storm structures, providing adequate clearance for installation and grouting. Always verify with local specifications and manufacturer guidelines before final design.</p>
+        </div>
+
+        <div class="spreadsheet-container">
+            <table id="pipeTable">
+                <thead>
+                    <tr>
+                        <th>Pipe Type</th>
+                        <th>Nominal Size (in)</th>
+                        <th>Inside Diameter (in)</th>
+                        <th>Outside Diameter (in)</th>
+                        <th>Wall Thickness (in)</th>
+                        <th>Hole Size (in)</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pipeTableBody">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+            <div id="noResults" class="no-results" style="display: none;">
+                No results found. Try adjusting your search or filter.
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalRows">0</div>
+                <div class="stat-label">Total Entries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="visibleRows">0</div>
+                <div class="stat-label">Visible Entries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="pipeTypes">0</div>
+                <div class="stat-label">Pipe Types</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirmDeleteModal" class="confirm-modal">
+        <div class="confirm-content">
+            <div class="confirm-header">
+                <div class="confirm-icon">!</div>
+                <div class="confirm-header-text">
+                    <h3>Delete Pipe?</h3>
+                    <p>This action cannot be undone</p>
+                </div>
+            </div>
+            <div class="confirm-body" id="confirmDeleteDetails">
+                <!-- Details will be inserted here -->
+            </div>
+            <div class="confirm-actions">
+                <button class="btn-cancel" onclick="closeConfirmDelete()">Cancel</button>
+                <button class="btn-delete" onclick="confirmDelete()">Delete Pipe</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Pipe Modal -->
+    <div id="addPipeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Pipe</h2>
+                <button class="close-btn" onclick="closeAddPipeModal()">&times;</button>
+            </div>
+            <form id="addPipeForm" onsubmit="addNewPipe(event)">
+                <div class="form-group">
+                    <label for="pipeType">Pipe Type<span class="required">*</span></label>
+                    <input type="text" id="pipeType" required placeholder="e.g., PVC (SEWER), RCP B WALL">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nominalSize">Nominal Size (in)<span class="required">*</span></label>
+                        <input type="number" id="nominalSize" step="any" required placeholder="e.g., 12">
+                    </div>
+                    <div class="form-group">
+                        <label for="insideDiameter">Inside Diameter (in)<span class="required">*</span></label>
+                        <input type="number" id="insideDiameter" step="any" required placeholder="e.g., 12.46">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="outsideDiameter">Outside Diameter (in)<span class="required">*</span></label>
+                        <input type="number" id="outsideDiameter" step="any" required placeholder="e.g., 13.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="wallThickness">Wall Thickness (in)<span class="required">*</span></label>
+                        <input type="number" id="wallThickness" step="any" required placeholder="e.g., 0.522">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="holeSize">Hole Size (in)<span class="required">*</span></label>
+                    <input type="number" id="holeSize" step="any" required placeholder="e.g., 16">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <input type="text" id="notes" placeholder="e.g., SDR 26/35, Class III">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddPipeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Pipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL - automatically detects environment
+        const API_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000/api/pipes'
+            : '/api/pipes';
+        
+        // Pipe data will be loaded from MongoDB
+        let pipeData = [];
+        
+        // Initial default pipe data for seeding
+        const defaultPipeData = [
+            // RCP B WALL
+            { type: 'RCP B WALL', nominalSize: 10, id: 10.0, od: 13.0, wallThickness: 1.5, holeSize: 18, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 12, id: 12.0, od: 15.0, wallThickness: 1.5, holeSize: 20, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 15, id: 15.0, od: 18.0, wallThickness: 1.5, holeSize: 24, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 18, id: 18.0, od: 21.5, wallThickness: 1.75, holeSize: 28, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 21, id: 21.0, od: 24.5, wallThickness: 1.75, holeSize: 28, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 24, id: 24.0, od: 28.0, wallThickness: 2.0, holeSize: 34, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 27, id: 27.0, od: 31.0, wallThickness: 2.0, holeSize: 38, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 30, id: 30.0, od: 34.5, wallThickness: 2.25, holeSize: 42, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 33, id: 33.0, od: 37.5, wallThickness: 2.25, holeSize: 44, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 36, id: 36.0, od: 41.0, wallThickness: 2.5, holeSize: 48, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 42, id: 42.0, od: 47.5, wallThickness: 2.75, holeSize: 54, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 48, id: 48.0, od: 54.0, wallThickness: 3.0, holeSize: 62, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 54, id: 54.0, od: 60.5, wallThickness: 3.25, holeSize: 70, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 60, id: 60.0, od: 67.0, wallThickness: 3.5, holeSize: 72, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 66, id: 66.0, od: 73.5, wallThickness: 3.75, holeSize: 84, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 72, id: 72.0, od: 80.0, wallThickness: 4.0, holeSize: 92, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 78, id: 78.0, od: 86.5, wallThickness: 4.25, holeSize: 98, notes: 'Reinforced Concrete' },
+            { type: 'RCP B WALL', nominalSize: 84, id: 84.0, od: 93.0, wallThickness: 4.5, holeSize: 106, notes: 'Reinforced Concrete' },
+
+            // PVC (SEWER) (SDR26,35)
+            { type: 'PVC (SEWER)', nominalSize: 4, id: 4.154, od: 4.5, wallThickness: 0.173, holeSize: 8, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 6, id: 6.229, od: 6.75, wallThickness: 0.261, holeSize: 10, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 8, id: 8.305, od: 9.0, wallThickness: 0.348, holeSize: 12, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 10, id: 10.38, od: 11.25, wallThickness: 0.435, holeSize: 14, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 12, id: 12.46, od: 13.5, wallThickness: 0.522, holeSize: 16, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 15, id: 15.57, od: 16.88, wallThickness: 0.652, holeSize: 20, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 18, id: 18.68, od: 20.25, wallThickness: 0.783, holeSize: 22, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 21, id: 21.79, od: 23.63, wallThickness: 0.913, holeSize: 26, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 24, id: 24.9, od: 27.0, wallThickness: 1.043, holeSize: 30, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 27, id: 27.9, od: 30.0, wallThickness: 1.05, holeSize: 32, notes: 'SDR 26/35' },
+            { type: 'PVC (SEWER)', nominalSize: 30, id: 31.0, od: 33.4, wallThickness: 1.2, holeSize: 36, notes: 'SDR 26/35' },
+
+            // C900, C905 (DR 14-41)
+            { type: 'C900/C905', nominalSize: 3, id: 3.6, od: 4.8, wallThickness: 0.6, holeSize: 8, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 4, id: 4.8, od: 5.5, wallThickness: 0.35, holeSize: 8, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 6, id: 6.9, od: 7.9, wallThickness: 0.5, holeSize: 10, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 8, id: 9.05, od: 10.3, wallThickness: 0.625, holeSize: 12, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 10, id: 11.1, od: 12.75, wallThickness: 0.825, holeSize: 14, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 12, id: 13.2, od: 15.3, wallThickness: 1.05, holeSize: 18, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 14, id: 15.3, od: 17.4, wallThickness: 1.05, holeSize: 20, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 16, id: 17.4, od: 19.5, wallThickness: 1.05, holeSize: 22, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 18, id: 19.5, od: 21.6, wallThickness: 1.05, holeSize: 24, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 20, id: 21.6, od: 23.7, wallThickness: 1.05, holeSize: 26, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 24, id: 25.8, od: 27.9, wallThickness: 1.05, holeSize: 30, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 30, id: 30.0, od: 32.0, wallThickness: 1.0, holeSize: 36, notes: 'DR 14-41' },
+            { type: 'C900/C905', nominalSize: 36, id: 36.0, od: 38.3, wallThickness: 1.15, holeSize: 44, notes: 'DR 14-41' },
+            { type: 'C905', nominalSize: 42, id: 42.0, od: 44.5, wallThickness: 1.25, holeSize: 48, notes: 'DR 25, 62.5, 41' },
+            { type: 'C905', nominalSize: 48, id: 48.0, od: 50.8, wallThickness: 1.4, holeSize: 54, notes: 'DR 25, 62.5, 41' },
+
+            // COPPER
+            { type: 'COPPER', nominalSize: 3, id: 2.907, od: 3.125, wallThickness: 0.109, holeSize: 8, notes: 'Type K' },
+            { type: 'COPPER', nominalSize: 4, id: 3.857, od: 4.125, wallThickness: 0.134, holeSize: 8, notes: 'Type K' },
+            { type: 'COPPER', nominalSize: 6, id: 5.741, od: 6.125, wallThickness: 0.192, holeSize: 10, notes: 'Type K' },
+            { type: 'COPPER', nominalSize: 8, id: 7.583, od: 8.125, wallThickness: 0.271, holeSize: 12, notes: 'Type K' },
+            { type: 'COPPER', nominalSize: 10, id: 9.449, od: 10.125, wallThickness: 0.338, holeSize: 14, notes: 'Type K' },
+            { type: 'COPPER', nominalSize: 12, id: 11.315, od: 12.125, wallThickness: 0.405, holeSize: 16, notes: 'Type K' },
+
+            // ADS, HDPE
+            { type: 'ADS/HDPE', nominalSize: 4, id: 4.0, od: 4.7, wallThickness: 0.35, holeSize: 8, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 6, id: 6.0, od: 6.9, wallThickness: 0.45, holeSize: 10, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 8, id: 8.0, od: 9.2, wallThickness: 0.6, holeSize: 12, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 10, id: 10.0, od: 11.4, wallThickness: 0.7, holeSize: 14, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 12, id: 12.0, od: 13.6, wallThickness: 0.8, holeSize: 18, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 15, id: 15.0, od: 17.0, wallThickness: 1.0, holeSize: 20, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 18, id: 18.0, od: 20.3, wallThickness: 1.15, holeSize: 24, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 24, id: 24.0, od: 26.8, wallThickness: 1.4, holeSize: 30, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 30, id: 30.0, od: 33.4, wallThickness: 1.7, holeSize: 38, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 36, id: 36.0, od: 40.0, wallThickness: 2.0, holeSize: 46, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 42, id: 42.0, od: 46.6, wallThickness: 2.3, holeSize: 48, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 48, id: 48.0, od: 53.2, wallThickness: 2.6, holeSize: 58, notes: 'N-12 Dual Wall' },
+            { type: 'ADS/HDPE', nominalSize: 60, id: 60.0, od: 66.4, wallThickness: 3.2, holeSize: 72, notes: 'N-12 Dual Wall' },
+
+            // CI, DI (Cast Iron, Ductile Iron)
+            { type: 'CI/DI', nominalSize: 3, id: 3.0, od: 3.96, wallThickness: 0.48, holeSize: 8, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 4, id: 4.0, od: 4.8, wallThickness: 0.4, holeSize: 8, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 6, id: 6.0, od: 6.9, wallThickness: 0.45, holeSize: 10, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 8, id: 8.0, od: 9.05, wallThickness: 0.525, holeSize: 12, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 10, id: 10.0, od: 11.1, wallThickness: 0.55, holeSize: 14, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 12, id: 12.0, od: 13.2, wallThickness: 0.6, holeSize: 18, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 14, id: 14.0, od: 15.3, wallThickness: 0.65, holeSize: 20, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 16, id: 16.0, od: 17.4, wallThickness: 0.7, holeSize: 22, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 18, id: 18.0, od: 19.5, wallThickness: 0.75, holeSize: 24, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 20, id: 20.0, od: 21.6, wallThickness: 0.8, holeSize: 26, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 24, id: 24.0, od: 25.8, wallThickness: 0.9, holeSize: 30, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 30, id: 30.0, od: 32.0, wallThickness: 1.0, holeSize: 38, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 36, id: 36.0, od: 38.3, wallThickness: 1.15, holeSize: 46, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 42, id: 42.0, od: 44.5, wallThickness: 1.25, holeSize: 48, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 48, id: 48.0, od: 50.8, wallThickness: 1.4, holeSize: 54, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 54, id: 54.0, od: 57.0, wallThickness: 1.5, holeSize: 62, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 60, id: 60.0, od: 63.0, wallThickness: 1.5, holeSize: 66, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 64, id: 64.0, od: 67.0, wallThickness: 1.5, holeSize: 70, notes: 'Cast/Ductile Iron' },
+            { type: 'CI/DI', nominalSize: 84, id: 84.0, od: 87.4, wallThickness: 1.7, holeSize: 92, notes: 'Cast/Ductile Iron' },
+
+            // CONTECH A2000
+            { type: 'CONTECH A2000', nominalSize: 4, id: 4.0, od: 4.7, wallThickness: 0.35, holeSize: 8, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 6, id: 6.0, od: 7.0, wallThickness: 0.5, holeSize: 10, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 8, id: 8.0, od: 9.3, wallThickness: 0.65, holeSize: 12, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 10, id: 10.0, od: 11.5, wallThickness: 0.75, holeSize: 14, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 12, id: 12.0, od: 13.9, wallThickness: 0.95, holeSize: 18, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 15, id: 15.0, od: 17.1, wallThickness: 1.05, holeSize: 20, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 18, id: 18.0, od: 20.3, wallThickness: 1.15, holeSize: 24, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 21, id: 21.0, od: 23.5, wallThickness: 1.25, holeSize: 26, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 24, id: 24.0, od: 26.8, wallThickness: 1.4, holeSize: 30, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 30, id: 30.0, od: 33.4, wallThickness: 1.7, holeSize: 38, notes: 'Profile Wall HDPE' },
+            { type: 'CONTECH A2000', nominalSize: 36, id: 36.0, od: 40.0, wallThickness: 2.0, holeSize: 46, notes: 'Profile Wall HDPE' },
+
+            // CONTECH DUROMAXX
+            { type: 'CONTECH DUROMAXX', nominalSize: 24, id: 24.0, od: 27.5, wallThickness: 1.75, holeSize: 30, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 30, id: 30.0, od: 34.2, wallThickness: 2.1, holeSize: 38, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 36, id: 36.0, od: 41.0, wallThickness: 2.5, holeSize: 46, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 42, id: 42.0, od: 47.8, wallThickness: 2.9, holeSize: 48, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 48, id: 48.0, od: 54.5, wallThickness: 3.25, holeSize: 54, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 54, id: 54.0, od: 61.3, wallThickness: 3.65, holeSize: 60, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 60, id: 60.0, od: 68.0, wallThickness: 4.0, holeSize: 66, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 66, id: 66.0, od: 74.7, wallThickness: 4.35, holeSize: 78, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 72, id: 72.0, od: 81.4, wallThickness: 4.7, holeSize: 84, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 78, id: 78.0, od: 88.1, wallThickness: 5.05, holeSize: 90, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 84, id: 84.0, od: 94.8, wallThickness: 5.4, holeSize: 96, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 90, id: 90.0, od: 101.5, wallThickness: 5.75, holeSize: 102, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 96, id: 96.0, od: 108.2, wallThickness: 6.1, holeSize: 106, notes: 'High Performance HDPE' },
+            { type: 'CONTECH DUROMAXX', nominalSize: 102, id: 102.0, od: 114.9, wallThickness: 6.45, holeSize: 108, notes: 'High Performance HDPE' },
+        ];
+
+        // Render table
+        function renderTable(data) {
+            const tbody = document.getElementById('pipeTableBody');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                document.getElementById('noResults').style.display = 'block';
+                document.getElementById('pipeTable').style.display = 'none';
+            } else {
+                document.getElementById('noResults').style.display = 'none';
+                document.getElementById('pipeTable').style.display = 'table';
+
+                data.forEach((pipe, index) => {
+                    const row = tbody.insertRow();
+                    
+                    // Find the actual index in pipeData array
+                    const actualIndex = pipeData.findIndex(p => 
+                        p.type === pipe.type && 
+                        p.nominalSize === pipe.nominalSize && 
+                        p.id === pipe.id &&
+                        p.od === pipe.od
+                    );
+                    
+                    row.innerHTML = `
+                        <td class="pipe-type">${pipe.type}</td>
+                        <td class="nominal-size">${pipe.nominalSize}"</td>
+                        <td class="dimension">${pipe.id.toFixed(3)}"</td>
+                        <td class="dimension">${pipe.od.toFixed(3)}"</td>
+                        <td class="dimension">${pipe.wallThickness.toFixed(3)}"</td>
+                        <td class="hole-size">${pipe.holeSize}"</td>
+                        <td>${pipe.notes}</td>
+                        <td class="actions-cell">
+                            <button class="delete-btn" onclick="deletePipe(${actualIndex})">Delete</button>
+                        </td>
+                    `;
+                });
+            }
+
+            updateStats(data);
+        }
+
+        // Update statistics
+        function updateStats(visibleData) {
+            document.getElementById('totalRows').textContent = pipeData.length;
+            document.getElementById('visibleRows').textContent = visibleData.length;
+            
+            const uniqueTypes = new Set(pipeData.map(p => p.type));
+            document.getElementById('pipeTypes').textContent = uniqueTypes.size;
+        }
+
+        // Filter data
+        function filterData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const pipeTypeFilter = document.getElementById('pipeTypeFilter').value;
+
+            let filtered = pipeData;
+
+            // Filter by pipe type
+            if (pipeTypeFilter !== 'all') {
+                filtered = filtered.filter(pipe => pipe.type === pipeTypeFilter);
+            }
+
+            // Filter by search term
+            if (searchTerm) {
+                // Check if search term is a number (for size search)
+                const searchNumber = parseFloat(searchTerm);
+                const isNumericSearch = !isNaN(searchNumber) && searchTerm.match(/^[\d.]+$/);
+
+                filtered = filtered.filter(pipe => {
+                    // If it's a numeric search, ONLY match exact nominal size
+                    if (isNumericSearch) {
+                        return pipe.nominalSize === searchNumber;
+                    }
+                    
+                    // For text search, search in type and notes
+                    return (
+                        pipe.type.toLowerCase().includes(searchTerm) ||
+                        pipe.notes.toLowerCase().includes(searchTerm)
+                    );
+                });
+            }
+
+            renderTable(filtered);
+        }
+
+        // Toast Notification System
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            // Icon based on type
+            const icons = {
+                success: '✓',
+                error: '✕',
+                info: 'ℹ'
+            };
+            
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type] || icons.success}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="removeToast(this.parentElement)">&times;</button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                removeToast(toast);
+            }, 4000);
+        }
+
+        function removeToast(toast) {
+            toast.classList.add('removing');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }
+
+        // Modal functions
+        function openAddPipeModal() {
+            document.getElementById('addPipeModal').classList.add('active');
+        }
+
+        function closeAddPipeModal() {
+            document.getElementById('addPipeModal').classList.remove('active');
+            document.getElementById('addPipeForm').reset();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const addPipeModal = document.getElementById('addPipeModal');
+            const confirmModal = document.getElementById('confirmDeleteModal');
+            
+            if (event.target === addPipeModal) {
+                closeAddPipeModal();
+            }
+            
+            if (event.target === confirmModal) {
+                closeConfirmDelete();
+            }
+        }
+
+        // Add new pipe
+        async function addNewPipe(event) {
+            event.preventDefault();
+
+            const newPipe = {
+                type: document.getElementById('pipeType').value,
+                nominalSize: parseFloat(document.getElementById('nominalSize').value),
+                id: parseFloat(document.getElementById('insideDiameter').value),
+                od: parseFloat(document.getElementById('outsideDiameter').value),
+                wallThickness: parseFloat(document.getElementById('wallThickness').value),
+                holeSize: parseFloat(document.getElementById('holeSize').value),
+                notes: document.getElementById('notes').value || ''
+            };
+
+            try {
+                // Save to MongoDB via API
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newPipe)
+                });
+
+                if (!response.ok) throw new Error('Failed to add pipe');
+
+                const savedPipe = await response.json();
+
+                // Add to local array
+                pipeData.push(savedPipe);
+
+                // Also save to localStorage as backup
+                localStorage.setItem('customPipes', JSON.stringify(pipeData));
+
+                // Update pipe type filter if new type
+                updatePipeTypeFilter();
+
+                // Close modal and refresh table
+                closeAddPipeModal();
+                filterData();
+
+                // Show success toast
+                showToast(
+                    'Pipe Added Successfully!',
+                    `${newPipe.type} ${newPipe.nominalSize}" has been added to MongoDB.`,
+                    'success'
+                );
+            } catch (error) {
+                console.error('Error adding pipe:', error);
+                showToast('Error', 'Could not add pipe to database: ' + error.message, 'error');
+            }
+        }
+
+        // Store the index of pipe to be deleted
+        let pipeIndexToDelete = -1;
+
+        // Open confirm delete modal
+        function deletePipe(index) {
+            if (index === -1) return;
+            
+            const pipe = pipeData[index];
+            pipeIndexToDelete = index;
+            
+            // Populate modal with pipe details
+            const detailsContainer = document.getElementById('confirmDeleteDetails');
+            detailsContainer.innerHTML = `
+                <div class="confirm-detail">
+                    <span class="confirm-label">Pipe Type:</span>
+                    <span class="confirm-value">${pipe.type}</span>
+                </div>
+                <div class="confirm-detail">
+                    <span class="confirm-label">Nominal Size:</span>
+                    <span class="confirm-value">${pipe.nominalSize}"</span>
+                </div>
+                <div class="confirm-detail">
+                    <span class="confirm-label">Outside Diameter:</span>
+                    <span class="confirm-value">${pipe.od}"</span>
+                </div>
+                <div class="confirm-detail">
+                    <span class="confirm-label">Hole Size:</span>
+                    <span class="confirm-value">${pipe.holeSize}"</span>
+                </div>
+            `;
+            
+            // Show modal
+            document.getElementById('confirmDeleteModal').classList.add('active');
+        }
+
+        // Close confirm delete modal
+        function closeConfirmDelete() {
+            document.getElementById('confirmDeleteModal').classList.remove('active');
+            pipeIndexToDelete = -1;
+        }
+
+        // Confirm and execute delete
+        async function confirmDelete() {
+            if (pipeIndexToDelete === -1) return;
+            
+            const pipe = pipeData[pipeIndexToDelete];
+            const deletedPipeInfo = `${pipe.type} ${pipe.nominalSize}"`;
+            const pipeId = pipe._id;
+            
+            try {
+                // Delete from MongoDB via API
+                const response = await fetch(`${API_URL}/${pipeId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Failed to delete pipe');
+
+                // Remove from local array
+                pipeData.splice(pipeIndexToDelete, 1);
+
+                // Save to localStorage as backup
+                localStorage.setItem('customPipes', JSON.stringify(pipeData));
+
+                // Update filter dropdown
+                updatePipeTypeFilter();
+
+                // Refresh table
+                filterData();
+
+                // Close modal
+                closeConfirmDelete();
+
+                // Show success toast
+                showToast(
+                    'Pipe Deleted Successfully!',
+                    `${deletedPipeInfo} has been removed from MongoDB.`,
+                    'success'
+                );
+            } catch (error) {
+                console.error('Error deleting pipe:', error);
+                closeConfirmDelete();
+                showToast('Error', 'Could not delete pipe from database: ' + error.message, 'error');
+            }
+        }
+
+        // Update pipe type filter dropdown
+        function updatePipeTypeFilter() {
+            const select = document.getElementById('pipeTypeFilter');
+            const currentValue = select.value;
+            
+            // Get unique pipe types
+            const uniqueTypes = [...new Set(pipeData.map(p => p.type))].sort();
+            
+            // Rebuild options
+            select.innerHTML = '<option value="all">All Types</option>';
+            uniqueTypes.forEach(type => {
+                const option = document.createElement('option');
+                option.value = type;
+                option.textContent = type;
+                select.appendChild(option);
+            });
+            
+            // Restore previous selection if it still exists
+            if (uniqueTypes.includes(currentValue)) {
+                select.value = currentValue;
+            }
+        }
+
+        // ===== API Functions =====
+        
+        // Load all pipes from MongoDB
+        async function loadPipesFromDB() {
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('Failed to fetch pipes');
+                
+                const pipes = await response.json();
+                pipeData.length = 0;
+                pipeData.push(...pipes);
+                
+                updatePipeTypeFilter();
+                filterData();
+            } catch (error) {
+                console.error('Error loading pipes:', error);
+                showToast('Connection Error', 'Could not connect to the server. Using offline mode.', 'error');
+                
+                // Fallback to localStorage if server is not available
+                loadFromLocalStorage();
+            }
+        }
+
+        // Load from localStorage (fallback)
+        function loadFromLocalStorage() {
+            const savedPipes = localStorage.getItem('customPipes');
+            if (savedPipes) {
+                const parsedPipes = JSON.parse(savedPipes);
+                pipeData.length = 0;
+                pipeData.push(...parsedPipes);
+            } else {
+                // Use default data
+                pipeData.push(...defaultPipeData);
+            }
+            updatePipeTypeFilter();
+            filterData();
+        }
+
+        // Seed database with initial data
+        async function seedDatabase() {
+            try {
+                // Check localStorage first
+                const savedPipes = localStorage.getItem('customPipes');
+                const dataToSeed = savedPipes ? JSON.parse(savedPipes) : defaultPipeData;
+                
+                const seedUrl = window.location.hostname === 'localhost'
+                    ? 'http://localhost:3000/api/seed'
+                    : '/api/seed';
+                
+                const response = await fetch(seedUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(dataToSeed)
+                });
+                
+                const result = await response.json();
+                showToast('Export Successful!', `${result.count || result.message} pipes exported to MongoDB`, 'success');
+                
+                // Reload from database
+                await loadPipesFromDB();
+            } catch (error) {
+                console.error('Error seeding database:', error);
+                showToast('Export Failed', 'Could not export to MongoDB: ' + error.message, 'error');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterData);
+        document.getElementById('pipeTypeFilter').addEventListener('change', filterData);
+
+        // Initial setup
+        loadPipesFromDB();
+    </script>
+</body>
+</html>
+
