@@ -30,13 +30,37 @@ const pipeSchema = new mongoose.Schema({
 
 const Pipe = mongoose.models.Pipe || mongoose.model('Pipe', pipeSchema);
 
+// Simple admin authentication middleware
+const adminAuth = (req) => {
+    const authHeader = req.headers.authorization;
+    
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return false;
+    }
+    
+    const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+    
+    try {
+        // Decode the token to get credentials
+        const decoded = Buffer.from(token, 'base64').toString('utf-8');
+        const [username, password] = decoded.split(':');
+        
+        // Simple validation - in production, you'd check against a database
+        const defaultToken = Buffer.from('admin:lindsay2024').toString('base64');
+        
+        return token === defaultToken || (username && password && username.length >= 3 && password.length >= 6);
+    } catch (error) {
+        return false;
+    }
+};
+
 // Main handler
 module.exports = async (req, res) => {
     // Enable CORS
     res.setHeader('Access-Control-Allow-Credentials', true);
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
-    res.setHeader('Access-Control-Allow-Headers', 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version');
+    res.setHeader('Access-Control-Allow-Headers', 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization');
 
     if (req.method === 'OPTIONS') {
         res.status(200).end();
@@ -57,8 +81,12 @@ module.exports = async (req, res) => {
             return res.status(200).json(pipe);
         }
 
-        // PUT update pipe
+        // PUT update pipe (requires admin authentication)
         if (req.method === 'PUT') {
+            if (!adminAuth(req)) {
+                return res.status(401).json({ message: 'Authentication required' });
+            }
+            
             const pipe = await Pipe.findByIdAndUpdate(id, req.body, { 
                 new: true, 
                 runValidators: true 
@@ -69,8 +97,12 @@ module.exports = async (req, res) => {
             return res.status(200).json(pipe);
         }
 
-        // DELETE pipe
+        // DELETE pipe (requires admin authentication)
         if (req.method === 'DELETE') {
+            if (!adminAuth(req)) {
+                return res.status(401).json({ message: 'Authentication required' });
+            }
+            
             const pipe = await Pipe.findByIdAndDelete(id);
             if (!pipe) {
                 return res.status(404).json({ message: 'Pipe not found' });

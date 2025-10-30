@@ -23,6 +23,13 @@
             padding: 25px;
             border-radius: 8px 8px 0 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            flex: 1;
         }
 
         .header h1 {
@@ -40,6 +47,169 @@
         .header p {
             font-size: 14px;
             opacity: 0.9;
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            min-width: 300px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .admin-login {
+                min-width: auto;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .login-form {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .login-input {
+                width: 140px;
+            }
+        }
+
+        .admin-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .login-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-input {
+            padding: 8px 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 13px;
+            width: 120px;
+        }
+
+        .login-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+        }
+
+        .profile-btn {
+            background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            margin-right: 10px;
+        }
+
+        .profile-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(111, 66, 193, 0.3);
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .profile-security-notice {
+            margin: 0 0 20px 0;
+            padding: 15px;
+            background-color: #e7f3ff;
+            border-left: 4px solid #2c5282;
+            border-radius: 5px;
+        }
+
+        .profile-security-notice h4 {
+            margin: 0 0 10px 0;
+            color: #1e3a5f;
+            font-size: 14px;
+        }
+
+        .profile-security-notice p {
+            margin: 0;
+            font-size: 12px;
+            color: #495057;
+            line-height: 1.4;
         }
 
         .container {
@@ -213,16 +383,14 @@
         }
 
         .stat-value {
-            font-size: 24px;
-            font-weight: 700;
-            color: #2c5282;
+            font-size: 20px;
+            color: #333;
         }
 
         .stat-label {
-            font-size: 12px;
-            color: #6c757d;
-            margin-top: 5px;
-            text-transform: uppercase;
+            font-size: 14px;
+            color: #666;
+            margin-top: 4px;
         }
 
         .no-results {
@@ -974,13 +1142,372 @@
                 opacity: 1;
             }
         }
+
+        /* Professional gray admin interface styles */
+        .admin-mode {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+        }
+
+        .admin-mode .container {
+            background: rgba(40, 40, 40, 0.95);
+            border: 1px solid #666666;
+        }
+
+        .admin-mode .header {
+            background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
+            border-bottom: 2px solid #888888;
+        }
+
+        .admin-mode .header h1 {
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-mode .header-subtitle {
+            color: #cccccc;
+        }
+
+        .admin-mode .header p {
+            color: #b8b8b8;
+        }
+
+        .admin-mode .toolbar {
+            background: rgba(60, 60, 60, 0.95);
+            border: 1px solid #777777;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-mode .collapsed-toolbar {
+            background: rgba(60, 60, 60, 0.95);
+            border: 1px solid #777777;
+        }
+
+        .admin-mode .search-box input {
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #888888;
+            color: #ffffff;
+        }
+
+        .admin-mode .search-box input::placeholder {
+            color: #aaaaaa;
+        }
+
+        .admin-mode .search-box input:focus {
+            border-color: #bbbbbb;
+            box-shadow: 0 0 4px rgba(187, 187, 187, 0.4);
+        }
+
+        .admin-mode select {
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #888888;
+            color: #ffffff;
+        }
+
+        .admin-mode button {
+            background: linear-gradient(135deg, #777777 0%, #555555 100%);
+            border: 1px solid #999999;
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: none;
+        }
+
+        .admin-mode button:hover {
+            background: linear-gradient(135deg, #888888 0%, #666666 100%);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-mode .add-pipe-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: 1px solid #777777;
+        }
+
+        .admin-mode .add-pipe-btn:hover {
+            background: linear-gradient(135deg, #7a8288 0%, #545b62 100%);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-mode .project-pipes-section {
+            background: rgba(50, 50, 50, 0.9);
+            border: 1px solid #777777;
+        }
+
+        .admin-mode .project-pipes-title {
+            color: #ffffff;
+        }
+
+        .admin-mode .spreadsheet-container {
+            background: rgba(35, 35, 35, 0.95);
+            border: 1px solid #666666;
+        }
+
+        .admin-mode table {
+            background: rgba(45, 45, 45, 0.98);
+        }
+
+        .admin-mode th {
+            background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 100%);
+            color: #ffffff;
+            border: 1px solid #777777;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-mode td {
+            border-color: rgba(119, 119, 119, 0.3);
+            color: #2d2d2d;
+        }
+
+        .admin-mode tbody tr:hover {
+            background: rgba(80, 80, 80, 0.3);
+        }
+
+        .admin-mode .selected-row {
+            background: rgba(120, 120, 120, 0.3) !important;
+        }
+
+        .admin-mode .in-project-row {
+            background: rgba(100, 100, 100, 0.2) !important;
+        }
+
+        .admin-mode .stats {
+            background: rgba(240, 240, 240, 0.95);
+            border: 1px solid #777777;
+        }
+
+        .admin-mode .stat-value {
+            color: #333333;
+        }
+
+        .admin-mode .stat-label {
+            color: #666666;
+        }
+
+        .admin-mode .filter-group label {
+            color: #cccccc;
+        }
+
+        .admin-mode .admin-management-section p {
+            color: #333333;
+        }
+
+        .admin-mode .delete-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: 1px solid #777777;
+        }
+
+        .admin-mode .delete-btn:hover {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            box-shadow: 0 2px 6px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Admin management styles */
+        .admin-management-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .admin-management-section h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .admin-management-section h5 {
+            color: #6c757d;
+            margin: 15px 0 10px 0;
+            font-size: 14px;
+        }
+
+        .admins-list {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .admin-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .admin-username {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .admin-role {
+            font-size: 12px;
+            color: #6c757d;
+            margin-left: 10px;
+        }
+
+        .remove-admin-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .remove-admin-btn:hover {
+            background: #c82333;
+        }
+
+        .create-admin {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+        }
+
+        .profile-divider {
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+
+        /* Update Your Profile heading styling */
+        .admin-mode .profile-divider + h4 {
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        /* Centered confirmation toast styles */
+        .confirm-delete-toast {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 400px !important;
+            max-width: 90vw !important;
+            z-index: 10000 !important;
+            background: #fff !important;
+            border: 2px solid #dc3545 !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .confirm-delete-toast .toast-content {
+            padding: 20px !important;
+        }
+
+        .confirm-delete-toast .toast-title {
+            color: #dc3545 !important;
+            font-size: 18px !important;
+            font-weight: 600 !important;
+            margin-bottom: 12px !important;
+        }
+
+        .confirm-delete-toast .toast-message {
+            color: #333 !important;
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+        }
+
+        .confirm-delete-toast .toast-message p {
+            margin: 8px 0 !important;
+        }
+
+        .confirm-delete-toast .toast-message p:first-child {
+            font-weight: 600 !important;
+            color: #dc3545 !important;
+        }
+
+        .confirm-actions {
+            display: flex !important;
+            gap: 12px !important;
+            justify-content: flex-end !important;
+            margin-top: 20px !important;
+        }
+
+        .confirm-actions .btn-cancel,
+        .confirm-actions .btn-delete {
+            padding: 8px 16px !important;
+            border: none !important;
+            border-radius: 4px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .confirm-actions .btn-cancel {
+            background: #6c757d !important;
+            color: white !important;
+        }
+
+        .confirm-actions .btn-cancel:hover {
+            background: #5a6268 !important;
+        }
+
+        .confirm-actions .btn-delete {
+            background: #dc3545 !important;
+            color: white !important;
+        }
+
+        .confirm-actions .btn-delete:hover {
+            background: #c82333 !important;
+        }
+
+        /* Admin mode confirmation toast styles */
+        .admin-mode .confirm-delete-toast {
+            background: rgba(45, 45, 45, 0.98) !important;
+            border: 2px solid #dc3545 !important;
+        }
+
+        .admin-mode .confirm-delete-toast .toast-title {
+            color: #ff6b6b !important;
+        }
+
+        .admin-mode .confirm-delete-toast .toast-message {
+            color: #ffffff !important;
+        }
+
+        .admin-mode .confirm-delete-toast .toast-message p:first-child {
+            color: #ff6b6b !important;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Lindsay Precast <span class="header-subtitle">Pipe and Hole Size Guide</span></h1>
-            <p>Comprehensive pipe dimensions and precast structure hole sizing reference</p>
+            <div class="header-content">
+                <h1>Lindsay Precast <span class="header-subtitle">Pipe and Hole Size Guide</span></h1>
+                <p>Comprehensive pipe dimensions and precast structure hole sizing reference</p>
+            </div>
+            <div class="admin-login">
+                <!-- Admin Status Display -->
+                <div id="adminStatus" class="admin-status" style="display: none;">
+                    <div class="admin-badge">
+                        👤 Admin
+                    </div>
+                    <div class="admin-controls">
+                        <button type="button" class="profile-btn" onclick="openProfileModal()">⚙️ Profile</button>
+                        <button type="button" class="logout-btn" onclick="adminLogout()">Logout</button>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginForm" class="login-form">
+                    <input type="text" id="adminUsername" class="login-input" placeholder="Username" autocomplete="username">
+                    <input type="password" id="adminPassword" class="login-input" placeholder="Password" autocomplete="current-password">
+                    <button type="button" class="login-btn" onclick="adminLogin()">Admin Login</button>
+                </div>
+            </div>
         </div>
 
         <div class="toolbar">
@@ -1039,7 +1566,7 @@
             </div>
         </div>
 
-        <div class="info-section">
+        <div id="infoSection" class="info-section">
             <h3>📋 Hole Size Guidelines</h3>
             <p><strong>Precast Structure Hole Sizing:</strong> The hole sizes shown are recommended for precast sanitary and storm structures, providing adequate clearance for installation and grouting. Always verify with local specifications and manufacturer guidelines before final design.</p>
             <p class="info-tip">
@@ -1061,7 +1588,7 @@
                         <th>Wall Thickness (in)</th>
                         <th>Hole Size (in)</th>
                         <th>Notes</th>
-                        <th>Actions</th>
+                        <th id="actionsHeader" style="display: none;">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="pipeTableBody">
@@ -1165,16 +1692,661 @@
         </div>
     </div>
 
+    <!-- Admin Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Admin Profile</h2>
+                <button type="button" class="close-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="profile-security-notice">
+                <h4>🔒 Security Notice</h4>
+                <p>
+                    Changing your credentials will immediately update your login information. Make sure to remember your new credentials as they cannot be recovered.
+                </p>
+            </div>
+
+            <!-- Admin Management Section -->
+            <div class="admin-management-section">
+                <h4>👥 Admin Management</h4>
+                <p>Grant admin privileges to new users or manage existing admin accounts.</p>
+                
+                <div class="existing-admins">
+                    <h5>Current Admin Users:</h5>
+                    <div id="adminsList" class="admins-list">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="create-admin">
+                    <h5>Create New Admin:</h5>
+                    <form id="createAdminForm" onsubmit="createNewAdmin(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newAdminUsername">Username<span class="required">*</span></label>
+                                <input type="text" id="newAdminUsername" required placeholder="Enter username" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="newAdminPassword">Password<span class="required">*</span></label>
+                                <input type="password" id="newAdminPassword" required placeholder="Enter password (min. 6 chars)" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Admin</button>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="profile-divider">
+
+            <h4>⚙️ Update Your Profile</h4>
+            <form id="profileForm" onsubmit="updateProfile(event)">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password<span class="required">*</span></label>
+                    <input type="password" id="currentPassword" required placeholder="Enter current password to verify">
+                </div>
+
+                <div class="form-group">
+                    <label for="newUsername">New Username<span class="required">*</span></label>
+                    <input type="text" id="newUsername" required placeholder="Enter new username" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password<span class="required">*</span></label>
+                    <input type="password" id="newPassword" required placeholder="Enter new password (min. 6 characters)" autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password<span class="required">*</span></label>
+                    <input type="password" id="confirmPassword" required placeholder="Confirm new password" autocomplete="new-password">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProfileModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // API Base URL - automatically detects environment
         const API_URL = window.location.hostname === 'localhost' 
             ? 'http://localhost:3000/api/pipes'
             : '/api/pipes';
         
+        // Admin credentials (in production, this should be server-side)
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'lindsay2024'
+        };
+        
+        // Authentication state
+        let isAdminAuthenticated = false;
+        
         // Pipe data will be loaded from MongoDB
         let pipeData = [];
         let projectPipes = [];
         let selectedPipes = new Set();
+        
+        // ===== ADMIN AUTHENTICATION FUNCTIONS =====
+        
+        // Check if admin is logged in
+        function checkAdminAuth() {
+            const adminSession = localStorage.getItem('adminSession');
+            if (adminSession) {
+                try {
+                    const session = JSON.parse(adminSession);
+                    const now = new Date().getTime();
+                    
+                    // Check if session is still valid (24 hours)
+                    if (session.expires > now) {
+                        isAdminAuthenticated = true;
+                        updateAdminUI();
+                        return true;
+                    } else {
+                        // Session expired
+                        localStorage.removeItem('adminSession');
+                    }
+                } catch (error) {
+                    console.error('Error parsing admin session:', error);
+                    localStorage.removeItem('adminSession');
+                }
+            }
+            
+            isAdminAuthenticated = false;
+            updateAdminUI();
+            return false;
+        }
+        
+        // Admin login function (updated to check additional admins)
+        function adminLogin() {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (!username || !password) {
+                showToast('Login Error', 'Please enter both username and password.', 'error');
+                return;
+            }
+            
+            let isValidCredentials = false;
+            
+            // Check current credentials (default or custom)
+            const currentCredentials = getCurrentCredentials();
+            if (username === currentCredentials.username && password === currentCredentials.password) {
+                isValidCredentials = true;
+            } else {
+                // Check additional admins
+                const additionalAdmins = localStorage.getItem('additionalAdmins');
+                if (additionalAdmins) {
+                    try {
+                        const additional = JSON.parse(additionalAdmins);
+                        const foundAdmin = additional.find(admin => 
+                            admin.username === username && admin.password === password
+                        );
+                        if (foundAdmin) {
+                            isValidCredentials = true;
+                        }
+                    } catch (error) {
+                        console.error('Error parsing additional admins:', error);
+                    }
+                }
+            }
+            
+            if (isValidCredentials) {
+                // Create session (expires in 24 hours)
+                const session = {
+                    username: username,
+                    loginTime: new Date().getTime(),
+                    expires: new Date().getTime() + (24 * 60 * 60 * 1000) // 24 hours
+                };
+                
+                localStorage.setItem('adminSession', JSON.stringify(session));
+                isAdminAuthenticated = true;
+                
+                // Clear form
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminPassword').value = '';
+                
+                updateAdminUI();
+                showToast('Login Successful', 'Welcome, Admin! You can now add and delete pipes.', 'success');
+            } else {
+                showToast('Login Failed', 'Invalid username or password.', 'error');
+                
+                // Clear password field on failed attempt
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+        
+        // Admin logout function
+        function adminLogout() {
+            localStorage.removeItem('adminSession');
+            isAdminAuthenticated = false;
+            updateAdminUI();
+            showToast('Logged Out', 'You have been logged out successfully.', 'info');
+        }
+        
+        // Update admin UI based on authentication status
+        function updateAdminUI() {
+            const loginForm = document.getElementById('loginForm');
+            const adminStatus = document.getElementById('adminStatus');
+            const addPipeButtons = document.querySelectorAll('.add-pipe-btn');
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            const actionsHeader = document.getElementById('actionsHeader');
+            const actionsCells = document.querySelectorAll('.actions-cell');
+            const infoSection = document.getElementById('infoSection');
+            
+            if (isAdminAuthenticated) {
+                // Update admin badge to show logged-in username from session
+                const adminSession = localStorage.getItem('adminSession');
+                let loggedInUsername = 'Admin';
+                
+                if (adminSession) {
+                    try {
+                        const session = JSON.parse(adminSession);
+                        loggedInUsername = session.username;
+                    } catch (error) {
+                        console.error('Error parsing admin session:', error);
+                        // Fallback to current credentials
+                        const currentCredentials = getCurrentCredentials();
+                        loggedInUsername = currentCredentials.username;
+                    }
+                }
+                
+                const adminBadge = adminStatus.querySelector('.admin-badge');
+                if (adminBadge) {
+                    adminBadge.innerHTML = `👤 ${loggedInUsername}`;
+                }
+                
+                // Show/hide profile button based on whether user is default admin
+                const profileBtn = adminStatus.querySelector('.profile-btn');
+                if (profileBtn) {
+                    // Only show profile button for the default admin user
+                    if (loggedInUsername === ADMIN_CREDENTIALS.username) {
+                        profileBtn.style.display = 'inline-block';
+                    } else {
+                        profileBtn.style.display = 'none';
+                    }
+                }
+                
+                // Apply technical admin mode styling
+                document.body.classList.add('admin-mode');
+                
+                // Hide info section for admin
+                if (infoSection) {
+                    infoSection.style.display = 'none';
+                }
+                
+                // Hide login form, show admin status
+                loginForm.style.display = 'none';
+                adminStatus.style.display = 'flex';
+                
+                // Show admin buttons and actions column
+                addPipeButtons.forEach(btn => btn.style.display = 'inline-block');
+                deleteButtons.forEach(btn => btn.style.display = 'inline-block');
+                if (actionsHeader) actionsHeader.style.display = 'table-cell';
+                actionsCells.forEach(cell => cell.style.display = 'table-cell');
+            } else {
+                // Remove technical admin mode styling
+                document.body.classList.remove('admin-mode');
+                
+                // Show info section for regular users
+                if (infoSection) {
+                    infoSection.style.display = 'block';
+                }
+                
+                // Show login form, hide admin status
+                loginForm.style.display = 'flex';
+                adminStatus.style.display = 'none';
+                
+                // Hide admin buttons and actions column
+                addPipeButtons.forEach(btn => btn.style.display = 'none');
+                deleteButtons.forEach(btn => btn.style.display = 'none');
+                if (actionsHeader) actionsHeader.style.display = 'none';
+                actionsCells.forEach(cell => cell.style.display = 'none');
+            }
+            
+            // Re-render table to apply admin state changes
+            filterData();
+        }
+        
+        // Add Enter key support for login
+        document.addEventListener('DOMContentLoaded', function() {
+            const usernameInput = document.getElementById('adminUsername');
+            const passwordInput = document.getElementById('adminPassword');
+            
+            if (usernameInput) {
+                usernameInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        passwordInput.focus();
+                    }
+                });
+            }
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        adminLogin();
+                    }
+                });
+            }
+            
+            // Check authentication on page load
+            checkAdminAuth();
+        });
+        
+        // Helper function to generate authentication headers
+        function getAuthHeaders() {
+            // Get current credentials from localStorage or use defaults
+            const credentials = getCurrentCredentials();
+            const adminToken = btoa(`${credentials.username}:${credentials.password}`);
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${adminToken}`
+            };
+        }
+        
+        // Get current admin credentials
+        function getCurrentCredentials() {
+            const savedCredentials = localStorage.getItem('adminCredentials');
+            if (savedCredentials) {
+                try {
+                    return JSON.parse(savedCredentials);
+                } catch (error) {
+                    console.error('Error parsing saved credentials:', error);
+                }
+            }
+            // Return default credentials if none saved
+            return ADMIN_CREDENTIALS;
+        }
+        
+        // ===== ADMIN PROFILE MANAGEMENT FUNCTIONS =====
+        
+        // Open profile modal
+        function openProfileModal() {
+            if (!isAdminAuthenticated) {
+                showToast('Authentication Required', 'You must be logged in to access profile settings.', 'error');
+                return;
+            }
+            
+            // Pre-fill current username
+            const currentCredentials = getCurrentCredentials();
+            document.getElementById('newUsername').value = currentCredentials.username;
+            
+            // Clear password fields for security
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            // Clear admin creation form
+            document.getElementById('createAdminForm').reset();
+            
+            // Load and display current admins
+            loadAdminsList();
+            
+            document.getElementById('profileModal').classList.add('active');
+        }
+        
+        // Close profile modal
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('active');
+            document.getElementById('profileForm').reset();
+        }
+        
+        // Update admin profile
+        function updateProfile(event) {
+            event.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newUsername = document.getElementById('newUsername').value.trim();
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validate current password
+            const currentCredentials = getCurrentCredentials();
+            if (currentPassword !== currentCredentials.password) {
+                showToast('Verification Failed', 'Current password is incorrect.', 'error');
+                return;
+            }
+            
+            // Validate new credentials
+            if (!newUsername) {
+                showToast('Validation Error', 'Username cannot be empty.', 'error');
+                return;
+            }
+            
+            if (newUsername.length < 3) {
+                showToast('Validation Error', 'Username must be at least 3 characters long.', 'error');
+                return;
+            }
+            
+            if (newUsername.length > 50) {
+                showToast('Validation Error', 'Username cannot be longer than 50 characters.', 'error');
+                return;
+            }
+            
+            // Check for valid username characters (alphanumeric, underscore, hyphen)
+            if (!/^[a-zA-Z0-9_-]+$/.test(newUsername)) {
+                showToast('Validation Error', 'Username can only contain letters, numbers, underscores, and hyphens.', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Validation Error', 'Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            
+            if (newPassword.length > 100) {
+                showToast('Validation Error', 'Password cannot be longer than 100 characters.', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showToast('Validation Error', 'New passwords do not match.', 'error');
+                return;
+            }
+            
+            // Check if same as current credentials
+            if (newUsername === currentCredentials.username && newPassword === currentCredentials.password) {
+                showToast('No Changes', 'No changes were made to your profile.', 'info');
+                closeProfileModal();
+                return;
+            }
+            
+            // Save new credentials
+            const newCredentials = {
+                username: newUsername,
+                password: newPassword
+            };
+            
+            localStorage.setItem('adminCredentials', JSON.stringify(newCredentials));
+            
+            // Update the session with new credentials
+            if (isAdminAuthenticated) {
+                const session = {
+                    username: newUsername,
+                    loginTime: new Date().getTime(),
+                    expires: new Date().getTime() + (24 * 60 * 60 * 1000) // 24 hours
+                };
+                localStorage.setItem('adminSession', JSON.stringify(session));
+            }
+            
+            closeProfileModal();
+            showToast(
+                'Profile Updated!', 
+                'Your admin credentials have been updated successfully. Please use your new credentials for future logins.', 
+                'success'
+            );
+        }
+        
+        // ===== ADMIN MANAGEMENT FUNCTIONS =====
+        
+        // Get all admin users
+        function getAllAdmins() {
+            const admins = [];
+            
+            // Add default admin
+            const defaultAdmin = ADMIN_CREDENTIALS;
+            admins.push({
+                username: defaultAdmin.username,
+                isDefault: true
+            });
+            
+            // Add custom admin (current user if different from default)
+            const savedCredentials = localStorage.getItem('adminCredentials');
+            if (savedCredentials) {
+                try {
+                    const customAdmin = JSON.parse(savedCredentials);
+                    if (customAdmin.username !== defaultAdmin.username) {
+                        admins.push({
+                            username: customAdmin.username,
+                            isDefault: false,
+                            isCurrentUser: true
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error parsing saved credentials:', error);
+                }
+            }
+            
+            // Add additional admins from localStorage
+            const additionalAdmins = localStorage.getItem('additionalAdmins');
+            if (additionalAdmins) {
+                try {
+                    const additional = JSON.parse(additionalAdmins);
+                    additional.forEach(admin => {
+                        admins.push({
+                            username: admin.username,
+                            isDefault: false,
+                            isAdditional: true
+                        });
+                    });
+                } catch (error) {
+                    console.error('Error parsing additional admins:', error);
+                }
+            }
+            
+            return admins;
+        }
+        
+        // Load and display admins list
+        function loadAdminsList() {
+            const adminsList = document.getElementById('adminsList');
+            const admins = getAllAdmins();
+            const currentCredentials = getCurrentCredentials();
+            
+            if (admins.length === 0) {
+                adminsList.innerHTML = '<p>No admin users found.</p>';
+                return;
+            }
+            
+            adminsList.innerHTML = '';
+            admins.forEach(admin => {
+                const adminItem = document.createElement('div');
+                adminItem.className = 'admin-item';
+                
+                let roleText = '';
+                let removeButton = '';
+                
+                if (admin.isDefault) {
+                    roleText = '<span class="admin-role">(Default Admin)</span>';
+                } else if (admin.isCurrentUser || admin.username === currentCredentials.username) {
+                    roleText = '<span class="admin-role">(You)</span>';
+                } else {
+                    roleText = '<span class="admin-role">(Additional Admin)</span>';
+                    removeButton = `<button type="button" class="remove-admin-btn" onclick="removeAdmin('${admin.username}')">Remove</button>`;
+                }
+                
+                adminItem.innerHTML = `
+                    <div>
+                        <span class="admin-username">${admin.username}</span>
+                        ${roleText}
+                    </div>
+                    ${removeButton}
+                `;
+                
+                adminsList.appendChild(adminItem);
+            });
+        }
+        
+        // Create new admin
+        function createNewAdmin(event) {
+            event.preventDefault();
+            
+            const newUsername = document.getElementById('newAdminUsername').value.trim();
+            const newPassword = document.getElementById('newAdminPassword').value;
+            
+            // Validation
+            if (!newUsername || !newPassword) {
+                showToast('Validation Error', 'Please fill in all fields.', 'error');
+                return;
+            }
+            
+            if (newUsername.length < 3) {
+                showToast('Validation Error', 'Username must be at least 3 characters long.', 'error');
+                return;
+            }
+            
+            if (newUsername.length > 50) {
+                showToast('Validation Error', 'Username cannot be longer than 50 characters.', 'error');
+                return;
+            }
+            
+            if (!/^[a-zA-Z0-9_-]+$/.test(newUsername)) {
+                showToast('Validation Error', 'Username can only contain letters, numbers, underscores, and hyphens.', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Validation Error', 'Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            
+            if (newPassword.length > 100) {
+                showToast('Validation Error', 'Password cannot be longer than 100 characters.', 'error');
+                return;
+            }
+            
+            // Check if username already exists
+            const existingAdmins = getAllAdmins();
+            if (existingAdmins.some(admin => admin.username === newUsername)) {
+                showToast('Username Exists', 'An admin with this username already exists.', 'error');
+                return;
+            }
+            
+            // Add to additional admins
+            let additionalAdmins = [];
+            const savedAdditional = localStorage.getItem('additionalAdmins');
+            if (savedAdditional) {
+                try {
+                    additionalAdmins = JSON.parse(savedAdditional);
+                } catch (error) {
+                    console.error('Error parsing additional admins:', error);
+                }
+            }
+            
+            additionalAdmins.push({
+                username: newUsername,
+                password: newPassword
+            });
+            
+            localStorage.setItem('additionalAdmins', JSON.stringify(additionalAdmins));
+            
+            // Clear form
+            document.getElementById('createAdminForm').reset();
+            
+            // Reload list
+            loadAdminsList();
+            
+            showToast('Admin Created!', `Admin user "${newUsername}" has been created successfully.`, 'success');
+        }
+        
+        // Remove admin - show custom confirmation toast
+        function removeAdmin(username) {
+            showConfirmRemoveAdminToast(username);
+        }
+
+        // Execute admin removal (called after confirmation)
+        function executeRemoveAdmin(username) {
+            // Remove from additional admins
+            let additionalAdmins = [];
+            const savedAdditional = localStorage.getItem('additionalAdmins');
+            if (savedAdditional) {
+                try {
+                    additionalAdmins = JSON.parse(savedAdditional);
+                    additionalAdmins = additionalAdmins.filter(admin => admin.username !== username);
+                    localStorage.setItem('additionalAdmins', JSON.stringify(additionalAdmins));
+                } catch (error) {
+                    console.error('Error parsing additional admins:', error);
+                }
+            }
+            
+            // Reload list
+            loadAdminsList();
+            
+            showToast('Admin Removed', `Admin user "${username}" has been removed.`, 'info');
+        }
+        
+        // Update getCurrentCredentials to check additional admins
+        function getCurrentCredentials() {
+            const savedCredentials = localStorage.getItem('adminCredentials');
+            if (savedCredentials) {
+                try {
+                    return JSON.parse(savedCredentials);
+                } catch (error) {
+                    console.error('Error parsing saved credentials:', error);
+                }
+            }
+            // Return default credentials if none saved
+            return ADMIN_CREDENTIALS;
+        }
+        
+
+        
+        // ===== END ADMIN MANAGEMENT FUNCTIONS =====
+        
+        // ===== END ADMIN PROFILE MANAGEMENT FUNCTIONS =====
+        
+        // ===== END ADMIN AUTHENTICATION FUNCTIONS =====
         
         // Initial default pipe data for seeding
         const defaultPipeData = [
@@ -1339,6 +2511,12 @@
                         row.classList.add('in-project-row');
                     }
                     
+                    const actionsCell = isAdminAuthenticated ? 
+                        `<td class="actions-cell">
+                            <button type="button" class="delete-btn" onclick="deletePipe(${actualIndex})">Delete</button>
+                        </td>` : 
+                        '<td class="actions-cell" style="display: none;"></td>';
+                    
                     row.innerHTML = `
                         <td class="checkbox-cell">
                             <input type="checkbox" class="pipe-checkbox" data-pipe-id="${pipeId}" 
@@ -1353,9 +2531,7 @@
                         <td class="dimension">${pipe.wallThickness.toFixed(3)}"</td>
                         <td class="hole-size">${pipe.holeSize}"</td>
                         <td>${pipe.notes}</td>
-                        <td class="actions-cell">
-                            <button type="button" class="delete-btn" onclick="deletePipe(${actualIndex})">Delete</button>
-                        </td>
+                        ${actionsCell}
                     `;
                 });
             }
@@ -1440,6 +2616,100 @@
             }, 4000);
         }
 
+        // Confirmation toast for delete operations
+        function showConfirmDeleteToast(pipe) {
+            const container = document.getElementById('toastContainer');
+            
+            // Create confirmation toast element
+            const toast = document.createElement('div');
+            toast.className = 'toast confirm-delete-toast';
+            
+            toast.innerHTML = `
+                <div class="toast-icon">⚠️</div>
+                <div class="toast-content">
+                    <div class="toast-title">Delete ${pipe.type} ${pipe.nominalSize}"?</div>
+                    <div class="toast-message">
+                        <p><strong>This action cannot be undone</strong></p>
+                        <p>Pipe: ${pipe.type} ${pipe.nominalSize}" (OD: ${pipe.od}", Hole: ${pipe.holeSize}")</p>
+                        <div class="confirm-actions">
+                            <button class="btn-cancel" onclick="cancelDelete(this)">Cancel</button>
+                            <button class="btn-delete" onclick="proceedDelete(this)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after 10 seconds if no action taken
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    removeToast(toast);
+                    pipeIndexToDelete = -1; // Reset if auto-removed
+                }
+            }, 10000);
+        }
+
+        // Cancel delete operation
+        function cancelDelete(button) {
+            const toast = button.closest('.toast');
+            removeToast(toast);
+            pipeIndexToDelete = -1;
+        }
+
+        // Proceed with delete operation
+        function proceedDelete(button) {
+            const toast = button.closest('.toast');
+            removeToast(toast);
+            confirmDelete(); // Call the existing delete function
+        }
+
+        // Custom confirmation toast for removing admin users
+        function showConfirmRemoveAdminToast(username) {
+            const container = document.getElementById('toastContainer');
+            
+            // Create confirmation toast element
+            const toast = document.createElement('div');
+            toast.className = 'toast confirm-delete-toast';
+            
+            toast.innerHTML = `
+                <div class="toast-icon">⚠️</div>
+                <div class="toast-content">
+                    <div class="toast-title">Remove Admin User "${username}"?</div>
+                    <div class="toast-message">
+                        <p><strong>This action cannot be undone</strong></p>
+                        <p>Admin user "${username}" will be permanently removed from the system and will no longer have access to admin functions.</p>
+                        <div class="confirm-actions">
+                            <button class="btn-cancel" onclick="cancelRemoveAdmin(this)">Cancel</button>
+                            <button class="btn-delete" onclick="proceedRemoveAdmin(this, '${username}')">Remove Admin</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after 15 seconds if no action taken
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    removeToast(toast);
+                }
+            }, 15000);
+        }
+
+        // Cancel admin removal operation
+        function cancelRemoveAdmin(button) {
+            const toast = button.closest('.toast');
+            removeToast(toast);
+        }
+
+        // Proceed with admin removal operation
+        function proceedRemoveAdmin(button, username) {
+            const toast = button.closest('.toast');
+            removeToast(toast);
+            executeRemoveAdmin(username); // Call the actual remove function
+        }
+
         function removeToast(toast) {
             toast.classList.add('removing');
             setTimeout(() => {
@@ -1449,6 +2719,11 @@
 
         // Modal functions
         function openAddPipeModal() {
+            // Check admin authentication
+            if (!isAdminAuthenticated) {
+                showToast('Authentication Required', 'You must be logged in as admin to add pipes.', 'error');
+                return;
+            }
             document.getElementById('addPipeModal').classList.add('active');
         }
 
@@ -1461,6 +2736,7 @@
         window.onclick = function(event) {
             const addPipeModal = document.getElementById('addPipeModal');
             const confirmModal = document.getElementById('confirmDeleteModal');
+            const profileModal = document.getElementById('profileModal');
             
             if (event.target === addPipeModal) {
                 closeAddPipeModal();
@@ -1469,11 +2745,22 @@
             if (event.target === confirmModal) {
                 closeConfirmDelete();
             }
+            
+            if (event.target === profileModal) {
+                closeProfileModal();
+            }
         }
 
         // Add new pipe
         async function addNewPipe(event) {
             event.preventDefault();
+
+            // Check admin authentication
+            if (!isAdminAuthenticated) {
+                showToast('Authentication Required', 'You must be logged in as admin to add pipes.', 'error');
+                closeAddPipeModal();
+                return;
+            }
 
             const newPipe = {
                 type: document.getElementById('pipeType').value,
@@ -1489,13 +2776,17 @@
                 // Save to MongoDB via API
                 const response = await fetch(API_URL, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: getAuthHeaders(),
                     body: JSON.stringify(newPipe)
                 });
 
-                if (!response.ok) throw new Error('Failed to add pipe');
+                if (response.status === 401) {
+                    showToast('Authentication Error', 'Admin session expired. Please log in again.', 'error');
+                    adminLogout();
+                    return;
+                } else if (!response.ok) {
+                    throw new Error('Failed to add pipe');
+                }
 
                 const savedPipe = await response.json();
 
@@ -1527,36 +2818,21 @@
         // Store the index of pipe to be deleted
         let pipeIndexToDelete = -1;
 
-        // Open confirm delete modal
+        // Open confirm delete toast
         function deletePipe(index) {
             if (index === -1) return;
+            
+            // Check admin authentication
+            if (!isAdminAuthenticated) {
+                showToast('Authentication Required', 'You must be logged in as admin to delete pipes.', 'error');
+                return;
+            }
             
             const pipe = pipeData[index];
             pipeIndexToDelete = index;
             
-            // Populate modal with pipe details
-            const detailsContainer = document.getElementById('confirmDeleteDetails');
-            detailsContainer.innerHTML = `
-                <div class="confirm-detail">
-                    <span class="confirm-label">Pipe Type:</span>
-                    <span class="confirm-value">${pipe.type}</span>
-                </div>
-                <div class="confirm-detail">
-                    <span class="confirm-label">Nominal Size:</span>
-                    <span class="confirm-value">${pipe.nominalSize}"</span>
-                </div>
-                <div class="confirm-detail">
-                    <span class="confirm-label">Outside Diameter:</span>
-                    <span class="confirm-value">${pipe.od}"</span>
-                </div>
-                <div class="confirm-detail">
-                    <span class="confirm-label">Hole Size:</span>
-                    <span class="confirm-value">${pipe.holeSize}"</span>
-                </div>
-            `;
-            
-            // Show modal
-            document.getElementById('confirmDeleteModal').classList.add('active');
+            // Show confirmation toast in center of screen
+            showConfirmDeleteToast(pipe);
         }
 
         // Close confirm delete modal
@@ -1569,6 +2845,13 @@
         async function confirmDelete() {
             if (pipeIndexToDelete === -1) return;
             
+            // Check admin authentication
+            if (!isAdminAuthenticated) {
+                showToast('Authentication Required', 'You must be logged in as admin to delete pipes.', 'error');
+                closeConfirmDelete();
+                return;
+            }
+            
             const pipe = pipeData[pipeIndexToDelete];
             const deletedPipeInfo = `${pipe.type} ${pipe.nominalSize}"`;
             const pipeId = pipe._id;
@@ -1576,10 +2859,18 @@
             try {
                 // Delete from MongoDB via API
                 const response = await fetch(`${API_URL}/${pipeId}`, {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: getAuthHeaders()
                 });
 
-                if (!response.ok) throw new Error('Failed to delete pipe');
+                if (response.status === 401) {
+                    showToast('Authentication Error', 'Admin session expired. Please log in again.', 'error');
+                    adminLogout();
+                    closeConfirmDelete();
+                    return;
+                } else if (!response.ok) {
+                    throw new Error('Failed to delete pipe');
+                }
 
                 // Remove from local array
                 pipeData.splice(pipeIndexToDelete, 1);
@@ -1690,9 +2981,7 @@
                 
                 const response = await fetch(seedUrl, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: getAuthHeaders(),
                     body: JSON.stringify(dataToSeed)
                 });
                 

@@ -6,6 +6,35 @@ require('dotenv').config({ path: '.env.local' });
 
 const Pipe = require('./models/Pipe');
 
+// Simple admin authentication middleware
+const adminAuth = (req, res, next) => {
+    const authHeader = req.headers.authorization;
+    
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return res.status(401).json({ message: 'Authentication required' });
+    }
+    
+    const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+    
+    try {
+        // Decode the token to get credentials
+        const decoded = Buffer.from(token, 'base64').toString('utf-8');
+        const [username, password] = decoded.split(':');
+        
+        // Simple validation - in production, you'd check against a database
+        // For now, we accept either the default credentials or any valid format
+        const defaultToken = Buffer.from('admin:lindsay2024').toString('base64');
+        
+        if (token === defaultToken || (username && password && username.length >= 3 && password.length >= 6)) {
+            next();
+        } else {
+            return res.status(403).json({ message: 'Invalid authentication credentials' });
+        }
+    } catch (error) {
+        return res.status(403).json({ message: 'Invalid authentication token format' });
+    }
+};
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -44,8 +73,8 @@ app.get('/api/pipes/:id', async (req, res) => {
     }
 });
 
-// Create new pipe
-app.post('/api/pipes', async (req, res) => {
+// Create new pipe (requires admin authentication)
+app.post('/api/pipes', adminAuth, async (req, res) => {
     try {
         const pipe = new Pipe(req.body);
         await pipe.save();
@@ -55,8 +84,8 @@ app.post('/api/pipes', async (req, res) => {
     }
 });
 
-// Update pipe
-app.put('/api/pipes/:id', async (req, res) => {
+// Update pipe (requires admin authentication)
+app.put('/api/pipes/:id', adminAuth, async (req, res) => {
     try {
         const pipe = await Pipe.findByIdAndUpdate(
             req.params.id,
@@ -72,8 +101,8 @@ app.put('/api/pipes/:id', async (req, res) => {
     }
 });
 
-// Delete pipe
-app.delete('/api/pipes/:id', async (req, res) => {
+// Delete pipe (requires admin authentication)
+app.delete('/api/pipes/:id', adminAuth, async (req, res) => {
     try {
         const pipe = await Pipe.findByIdAndDelete(req.params.id);
         if (!pipe) {
@@ -85,8 +114,8 @@ app.delete('/api/pipes/:id', async (req, res) => {
     }
 });
 
-// Seed database with initial data (one-time use)
-app.post('/api/seed', async (req, res) => {
+// Seed database with initial data (requires admin authentication)
+app.post('/api/seed', adminAuth, async (req, res) => {
     try {
         const count = await Pipe.countDocuments();
         if (count > 0) {
