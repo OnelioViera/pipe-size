@@ -47,11 +47,29 @@ const adminAuth = (req) => {
         const decoded = Buffer.from(token, 'base64').toString('utf-8');
         const [username, password] = decoded.split(':');
         
-        // Simple validation - in production, you'd check against a database
-        const defaultToken = Buffer.from('admin:lindsay2024').toString('base64');
+        // Check if credentials are provided
+        if (!username || !password) {
+            return false;
+        }
         
-        return token === defaultToken || (username && password && username.length >= 3 && password.length >= 6);
+        // Validate default admin credentials
+        if (username === 'admin' && password === 'lindsay2024') {
+            return true;
+        }
+        
+        // For other users, do basic validation
+        // In a real application, you'd validate against a database
+        if (username.length >= 3 && password.length >= 6) {
+            // Additional validation - check for valid characters
+            const validUsernamePattern = /^[a-zA-Z0-9_-]+$/;
+            if (validUsernamePattern.test(username)) {
+                return true;
+            }
+        }
+        
+        return false;
     } catch (error) {
+        console.error('Auth token decode error:', error);
         return false;
     }
 };
@@ -81,7 +99,15 @@ module.exports = async (req, res) => {
         // POST new pipe (requires admin authentication)
         if (req.method === 'POST') {
             if (!adminAuth(req)) {
+                console.error('Authentication failed for POST request');
                 return res.status(401).json({ message: 'Authentication required' });
+            }
+            
+            // Validate required fields
+            const { type, nominalSize, id, od, wallThickness, holeSize } = req.body;
+            
+            if (!type || nominalSize == null || id == null || od == null || wallThickness == null || holeSize == null) {
+                return res.status(400).json({ message: 'Missing required fields' });
             }
             
             const pipe = new Pipe(req.body);

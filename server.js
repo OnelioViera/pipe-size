@@ -21,16 +21,29 @@ const adminAuth = (req, res, next) => {
         const decoded = Buffer.from(token, 'base64').toString('utf-8');
         const [username, password] = decoded.split(':');
         
-        // Simple validation - in production, you'd check against a database
-        // For now, we accept either the default credentials or any valid format
-        const defaultToken = Buffer.from('admin:lindsay2024').toString('base64');
-        
-        if (token === defaultToken || (username && password && username.length >= 3 && password.length >= 6)) {
-            next();
-        } else {
-            return res.status(403).json({ message: 'Invalid authentication credentials' });
+        // Check if credentials are provided
+        if (!username || !password) {
+            return res.status(403).json({ message: 'Invalid authentication format' });
         }
+        
+        // Validate default admin credentials
+        if (username === 'admin' && password === 'lindsay2024') {
+            return next();
+        }
+        
+        // For other users, do basic validation
+        // In a real application, you'd validate against a database
+        if (username.length >= 3 && password.length >= 6) {
+            // Additional validation - check for valid characters
+            const validUsernamePattern = /^[a-zA-Z0-9_-]+$/;
+            if (validUsernamePattern.test(username)) {
+                return next();
+            }
+        }
+        
+        return res.status(403).json({ message: 'Invalid authentication credentials' });
     } catch (error) {
+        console.error('Auth token decode error:', error);
         return res.status(403).json({ message: 'Invalid authentication token format' });
     }
 };
@@ -76,10 +89,21 @@ app.get('/api/pipes/:id', async (req, res) => {
 // Create new pipe (requires admin authentication)
 app.post('/api/pipes', adminAuth, async (req, res) => {
     try {
+        console.log('Received pipe data:', req.body);
+        
+        // Validate required fields
+        const { type, nominalSize, id, od, wallThickness, holeSize } = req.body;
+        
+        if (!type || nominalSize == null || id == null || od == null || wallThickness == null || holeSize == null) {
+            return res.status(400).json({ message: 'Missing required fields' });
+        }
+        
         const pipe = new Pipe(req.body);
         await pipe.save();
+        console.log('Pipe saved successfully:', pipe);
         res.status(201).json(pipe);
     } catch (error) {
+        console.error('Error creating pipe:', error);
         res.status(400).json({ message: 'Error creating pipe', error: error.message });
     }
 });

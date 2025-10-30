@@ -2773,6 +2773,16 @@
             };
 
             try {
+                // Validate form data before sending
+                if (!newPipe.type || isNaN(newPipe.nominalSize) || isNaN(newPipe.id) || 
+                    isNaN(newPipe.od) || isNaN(newPipe.wallThickness) || isNaN(newPipe.holeSize)) {
+                    showToast('Validation Error', 'Please fill in all required fields with valid numbers.', 'error');
+                    return;
+                }
+
+                console.log('Sending new pipe data:', newPipe);
+                console.log('Using API URL:', API_URL);
+
                 // Save to MongoDB via API
                 const response = await fetch(API_URL, {
                     method: 'POST',
@@ -2780,15 +2790,23 @@
                     body: JSON.stringify(newPipe)
                 });
 
+                console.log('Response status:', response.status);
+
                 if (response.status === 401) {
                     showToast('Authentication Error', 'Admin session expired. Please log in again.', 'error');
                     adminLogout();
                     return;
+                } else if (response.status === 400) {
+                    const errorData = await response.json();
+                    showToast('Validation Error', errorData.message || 'Invalid data provided.', 'error');
+                    return;
                 } else if (!response.ok) {
-                    throw new Error('Failed to add pipe');
+                    const errorData = await response.json().catch(() => ({ message: 'Unknown error' }));
+                    throw new Error(errorData.message || `Server error: ${response.status}`);
                 }
 
                 const savedPipe = await response.json();
+                console.log('Pipe saved successfully:', savedPipe);
 
                 // Add to local array
                 pipeData.push(savedPipe);
@@ -2806,7 +2824,7 @@
                 // Show success toast
                 showToast(
                     'Pipe Added Successfully!',
-                    `${newPipe.type} ${newPipe.nominalSize}" has been added to MongoDB.`,
+                    `${newPipe.type} ${newPipe.nominalSize}" has been added to the database.`,
                     'success'
                 );
             } catch (error) {
