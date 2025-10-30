@@ -31,6 +31,12 @@
             margin-bottom: 5px;
         }
 
+        .header-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
         .header p {
             font-size: 14px;
             opacity: 0.9;
@@ -182,6 +188,13 @@
             font-size: 13px;
         }
 
+        .info-tip {
+            color: #6c757d;
+            font-size: 12px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
         .stats {
             display: flex;
             gap: 20px;
@@ -235,6 +248,279 @@
         .add-pipe-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .collapse-btn {
+            background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .collapse-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .collapsed-toolbar {
+            background-color: #f8f9fa;
+            padding: 15px 25px;
+            border-bottom: 2px solid #dee2e6;
+            display: none;
+        }
+
+        .collapsed-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .collapsed-title {
+            margin: 0;
+            color: #1e3a5f;
+        }
+
+        .expand-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .project-pipes-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            margin: 25px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* When in collapsed mode, center the project pipes section */
+        .collapsed-mode .project-pipes-section {
+            max-width: 1400px;
+            margin: 25px auto;
+            padding: 25px;
+        }
+
+        .project-pipes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .project-pipes-title {
+            color: #1e3a5f;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-pipes-badge {
+            background: linear-gradient(135deg, #2c5282 0%, #1e3a5f 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .clear-project-btn {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .clear-project-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+        }
+
+        .project-pipes-empty {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .selection-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .add-selected-btn {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .add-selected-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .add-selected-btn.show {
+            display: inline-block;
+        }
+
+        .pipe-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .checkbox-cell {
+            text-align: center;
+            width: 50px;
+        }
+
+        .selected-row {
+            background-color: #e3f2fd !important;
+        }
+
+        .selected-row:hover {
+            background-color: #bbdefb !important;
+        }
+
+        .in-project-row {
+            background-color: #f0f8f0 !important;
+        }
+
+        .in-project-row:hover {
+            background-color: #e8f5e8 !important;
+        }
+
+        .in-project-indicator {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 12px;
+            margin-left: 5px;
+            display: inline-block;
+        }
+
+        .project-pipe-item {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .project-pipe-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transform: translateY(-1px);
+        }
+
+        .project-pipe-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .project-pipe-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .project-pipe-type {
+            font-weight: 700;
+            color: #1e3a5f;
+            font-size: 14px;
+        }
+
+        .project-pipe-size {
+            font-weight: 600;
+            color: #2c5282;
+            font-size: 16px;
+        }
+
+        .project-pipe-details {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #495057;
+        }
+
+        .project-pipe-detail {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .project-pipe-detail-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-pipe-detail-value {
+            font-family: 'Courier New', monospace;
+            color: #212529;
+            margin-top: 2px;
+        }
+
+        .project-pipe-hole {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .remove-project-pipe {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .remove-project-pipe:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
         }
 
         .modal {
@@ -393,6 +679,36 @@
 
         .delete-btn:active {
             transform: translateY(0);
+        }
+
+        .add-to-project-btn {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 5px;
+        }
+
+        .add-to-project-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(23, 162, 184, 0.4);
+        }
+
+        .add-to-project-btn:active {
+            transform: translateY(0);
+        }
+
+        .already-added-text {
+            color: #28a745;
+            font-weight: 600;
+            font-size: 12px;
+            margin-right: 10px;
+            white-space: nowrap;
         }
 
         .actions-cell {
@@ -663,8 +979,8 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Lindsay Precast</h1>
-            <p>Pipe and Hole Size Guide - Comprehensive pipe dimensions and precast structure hole sizing reference</p>
+            <h1>Lindsay Precast <span class="header-subtitle">Pipe and Hole Size Guide</span></h1>
+            <p>Comprehensive pipe dimensions and precast structure hole sizing reference</p>
         </div>
 
         <div class="toolbar">
@@ -686,18 +1002,58 @@
                     <option value="CONTECH DUROMAXX">CONTECH DUROMAXX</option>
                 </select>
             </div>
-            <button class="add-pipe-btn" onclick="openAddPipeModal()">+ Add Pipe</button>
+            <div class="selection-controls">
+                <button type="button" id="addSelectedBtn" class="add-selected-btn" onclick="addSelectedToProject()">
+                    ➕ Add Selected to Project (<span id="selectedCount">0</span>)
+                </button>
+                <button type="button" id="collapseBtn" class="collapse-btn" onclick="togglePipeTable()">
+                    📋 Hide Pipe List
+                </button>
+                <button type="button" class="add-pipe-btn" onclick="openAddPipeModal()">+ Add Pipe</button>
+            </div>
+        </div>
+
+        <!-- Collapsed Mode Toolbar -->
+        <div id="collapsedToolbar" class="collapsed-toolbar">
+            <div class="collapsed-controls">
+                <h2 class="collapsed-title">📋 Project View</h2>
+                <button type="button" id="expandBtn" class="collapse-btn expand-btn" onclick="togglePipeTable()">
+                    📋 Show Pipe List
+                </button>
+            </div>
+        </div>
+
+        <!-- Project Pipes Section -->
+        <div id="projectPipesSection" class="project-pipes-section" style="display: none;">
+            <div class="project-pipes-header">
+                <h3 class="project-pipes-title">
+                    🔧 Project Pipes
+                    <span id="projectPipesBadge" class="project-pipes-badge">0</span>
+                </h3>
+                <button type="button" class="clear-project-btn" onclick="clearProjectPipes()">Clear All</button>
+            </div>
+            <div id="projectPipesList">
+                <div id="projectPipesEmpty" class="project-pipes-empty">
+                    No pipes selected for your project. Use the checkboxes below to add pipes to your project list.
+                </div>
+            </div>
         </div>
 
         <div class="info-section">
             <h3>📋 Hole Size Guidelines</h3>
             <p><strong>Precast Structure Hole Sizing:</strong> The hole sizes shown are recommended for precast sanitary and storm structures, providing adequate clearance for installation and grouting. Always verify with local specifications and manufacturer guidelines before final design.</p>
+            <p class="info-tip">
+                💡 <strong>Tip:</strong> You can select multiple pipes at a time using the checkboxes to add them to your project list for easy reference.
+            </p>
         </div>
 
         <div class="spreadsheet-container">
             <table id="pipeTable">
                 <thead>
                     <tr>
+                        <th class="checkbox-cell">
+                            <input type="checkbox" id="selectAllCheckbox" class="pipe-checkbox" onchange="toggleSelectAll()">
+                        </th>
                         <th>Pipe Type</th>
                         <th>Nominal Size (in)</th>
                         <th>Inside Diameter (in)</th>
@@ -750,8 +1106,8 @@
                 <!-- Details will be inserted here -->
             </div>
             <div class="confirm-actions">
-                <button class="btn-cancel" onclick="closeConfirmDelete()">Cancel</button>
-                <button class="btn-delete" onclick="confirmDelete()">Delete Pipe</button>
+                <button type="button" class="btn-cancel" onclick="closeConfirmDelete()">Cancel</button>
+                <button type="button" class="btn-delete" onclick="confirmDelete()">Delete Pipe</button>
             </div>
         </div>
     </div>
@@ -761,7 +1117,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Add New Pipe</h2>
-                <button class="close-btn" onclick="closeAddPipeModal()">&times;</button>
+                <button type="button" class="close-btn" onclick="closeAddPipeModal()">&times;</button>
             </div>
             <form id="addPipeForm" onsubmit="addNewPipe(event)">
                 <div class="form-group">
@@ -817,6 +1173,8 @@
         
         // Pipe data will be loaded from MongoDB
         let pipeData = [];
+        let projectPipes = [];
+        let selectedPipes = new Set();
         
         // Initial default pipe data for seeding
         const defaultPipeData = [
@@ -967,7 +1325,27 @@
                         p.od === pipe.od
                     );
                     
+                    // Create unique identifier for the pipe
+                    const pipeId = `${pipe.type}-${pipe.nominalSize}-${pipe.id}-${pipe.od}`;
+                    const isSelected = selectedPipes.has(pipeId);
+                    const isInProject = projectPipes.some(p => getPipeId(p) === pipeId);
+                    
+                    if (isSelected) {
+                        row.classList.add('selected-row');
+                    }
+                    
+                    // Add visual indicator for pipes already in project
+                    if (isInProject) {
+                        row.classList.add('in-project-row');
+                    }
+                    
                     row.innerHTML = `
+                        <td class="checkbox-cell">
+                            <input type="checkbox" class="pipe-checkbox" data-pipe-id="${pipeId}" 
+                                   ${isSelected ? 'checked' : ''} 
+                                   onchange="togglePipeSelection('${pipeId}', this)">
+                            ${isInProject ? '<span class="in-project-indicator" title="Already in project">✓</span>' : ''}
+                        </td>
                         <td class="pipe-type">${pipe.type}</td>
                         <td class="nominal-size">${pipe.nominalSize}"</td>
                         <td class="dimension">${pipe.id.toFixed(3)}"</td>
@@ -976,13 +1354,14 @@
                         <td class="hole-size">${pipe.holeSize}"</td>
                         <td>${pipe.notes}</td>
                         <td class="actions-cell">
-                            <button class="delete-btn" onclick="deletePipe(${actualIndex})">Delete</button>
+                            <button type="button" class="delete-btn" onclick="deletePipe(${actualIndex})">Delete</button>
                         </td>
                     `;
                 });
             }
 
             updateStats(data);
+            updateSelectionControls();
         }
 
         // Update statistics
@@ -1269,7 +1648,11 @@
                 filterData();
             } catch (error) {
                 console.error('Error loading pipes:', error);
-                showToast('Connection Error', 'Could not connect to the server. Using offline mode.', 'error');
+                
+                // Only show error toast in development mode (when on localhost)
+                if (window.location.hostname === 'localhost') {
+                    showToast('Server Offline', 'Running in offline mode with local data.', 'info');
+                }
                 
                 // Fallback to localStorage if server is not available
                 loadFromLocalStorage();
@@ -1289,6 +1672,9 @@
             }
             updatePipeTypeFilter();
             filterData();
+            
+            // Ensure project pipes are rendered after loading data
+            renderProjectPipes();
         }
 
         // Seed database with initial data
@@ -1321,12 +1707,545 @@
             }
         }
 
-        // Event listeners
-        document.getElementById('searchInput').addEventListener('input', filterData);
-        document.getElementById('pipeTypeFilter').addEventListener('change', filterData);
+        // ===== Project Pipes Functions =====
+        
+        // Generate unique pipe ID
+        function getPipeId(pipe) {
+            if (!pipe) {
+                console.error('getPipeId called with null/undefined pipe');
+                return '';
+            }
+            return `${pipe.type}-${pipe.nominalSize}-${pipe.id}-${pipe.od}`;
+        }
+        
+        // Load project pipes from localStorage
+        function loadProjectPipes() {
+            const saved = localStorage.getItem('projectPipes');
+            if (saved) {
+                try {
+                    projectPipes = JSON.parse(saved);
+                    console.log('Loaded project pipes from localStorage:', projectPipes.length);
+                } catch (error) {
+                    console.error('Error parsing project pipes from localStorage:', error);
+                    projectPipes = [];
+                }
+            }
+            
+            // Only render if DOM is ready
+            if (document.readyState === 'complete' || document.getElementById('projectPipesSection')) {
+                renderProjectPipes();
+            } else {
+                console.log('DOM not ready for rendering project pipes, will render later');
+            }
+        }
+        
+        // Save project pipes to localStorage
+        function saveProjectPipes() {
+            localStorage.setItem('projectPipes', JSON.stringify(projectPipes));
+        }
+        
+        // Toggle pipe selection
+        function togglePipeSelection(pipeId, checkbox) {
+            const row = checkbox.closest('tr');
+            
+            if (checkbox.checked) {
+                selectedPipes.add(pipeId);
+                row.classList.add('selected-row');
+            } else {
+                selectedPipes.delete(pipeId);
+                row.classList.remove('selected-row');
+            }
+            
+            updateSelectionControls();
+            updateSelectAllCheckbox();
+        }
+        
+        // Toggle select all
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const pipeCheckboxes = document.querySelectorAll('.pipe-checkbox');
+            
+            pipeCheckboxes.forEach(checkbox => {
+                const pipeId = checkbox.dataset.pipeId;
+                const row = checkbox.closest('tr');
+                
+                if (selectAllCheckbox.checked) {
+                    checkbox.checked = true;
+                    selectedPipes.add(pipeId);
+                    row.classList.add('selected-row');
+                } else {
+                    checkbox.checked = false;
+                    selectedPipes.delete(pipeId);
+                    row.classList.remove('selected-row');
+                }
+            });
+            
+            updateSelectionControls();
+        }
+        
+        // Update select all checkbox state
+        function updateSelectAllCheckbox() {
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const pipeCheckboxes = document.querySelectorAll('.pipe-checkbox');
+            const checkedBoxes = document.querySelectorAll('.pipe-checkbox:checked');
+            
+            if (pipeCheckboxes.length === 0) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = false;
+            } else if (checkedBoxes.length === pipeCheckboxes.length) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = true;
+            } else if (checkedBoxes.length > 0) {
+                selectAllCheckbox.indeterminate = true;
+                selectAllCheckbox.checked = false;
+            } else {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = false;
+            }
+        }
+        
+        // Update selection controls
+        function updateSelectionControls() {
+            const selectedCount = selectedPipes.size;
+            const addSelectedBtn = document.getElementById('addSelectedBtn');
+            const selectedCountSpan = document.getElementById('selectedCount');
+            
+            selectedCountSpan.textContent = selectedCount;
+            
+            if (selectedCount > 0) {
+                addSelectedBtn.classList.add('show');
+            } else {
+                addSelectedBtn.classList.remove('show');
+            }
+        }
+        
+        // Add single pipe to project
+        function addSinglePipeToProject(pipeIndex) {
+            if (pipeIndex === -1 || !pipeData[pipeIndex]) {
+                console.error('Invalid pipe index:', pipeIndex);
+                return;
+            }
+            
+            const pipe = pipeData[pipeIndex];
+            const pipeId = getPipeId(pipe);
+            
+            // Check if already in project
+            const alreadyInProject = projectPipes.some(p => getPipeId(p) === pipeId);
+            if (alreadyInProject) {
+                showToast(
+                    'Pipe Already in Project',
+                    `${pipe.type} ${pipe.nominalSize}" is already in your project list.`,
+                    'info'
+                );
+                return;
+            }
+            
+            // Add to project
+            const pipeCopy = { ...pipe };
+            projectPipes.push(pipeCopy);
+            
+            // Save to localStorage
+            saveProjectPipes();
+            
+            // Update UI
+            const section = document.getElementById('projectPipesSection');
+            if (section && projectPipes.length > 0) {
+                section.style.display = 'block';
+            }
+            
+            // Re-render both sections
+            renderProjectPipes();
+            renderTable(getCurrentFilteredData());
+            
+            // Scroll to project section
+            setTimeout(() => {
+                const section = document.getElementById('projectPipesSection');
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 200);
+            
+            // Show success message
+            showToast(
+                'Pipe Added to Project!',
+                `${pipe.type} ${pipe.nominalSize}" has been added to your project list.`,
+                'success'
+            );
+        }
 
-        // Initial setup
-        loadPipesFromDB();
+        // Add selected pipes to project
+        function addSelectedToProject() {
+            if (selectedPipes.size === 0) {
+                console.log('No pipes selected');
+                return;
+            }
+            
+            console.log('Selected pipes:', Array.from(selectedPipes));
+            console.log('Current project pipes before adding:', projectPipes.length);
+            
+            const selectedPipeIds = Array.from(selectedPipes);
+            let addedCount = 0;
+            let skippedCount = 0;
+            
+            selectedPipeIds.forEach(pipeId => {
+                console.log('Processing pipe ID:', pipeId);
+                
+                // Check if already in project
+                const alreadyInProject = projectPipes.some(p => getPipeId(p) === pipeId);
+                console.log('Already in project?', alreadyInProject);
+                
+                if (alreadyInProject) {
+                    skippedCount++;
+                    return;
+                }
+                
+                // Find the pipe in pipeData
+                const pipe = pipeData.find(p => getPipeId(p) === pipeId);
+                console.log('Found pipe in pipeData:', pipe);
+                
+                if (pipe) {
+                    const pipeCopy = { ...pipe };
+                    projectPipes.push(pipeCopy);
+                    addedCount++;
+                    console.log('Added pipe to project:', pipeCopy);
+                } else {
+                    console.error('Pipe not found in pipeData for ID:', pipeId);
+                }
+            });
+            
+            console.log('Final project pipes count after adding:', projectPipes.length);
+            console.log('Added count:', addedCount, 'Skipped count:', skippedCount);
+            
+            // Clear selections after processing
+            selectedPipes.clear();
+            
+            // Save to localStorage
+            console.log('Saving project pipes to localStorage...');
+            saveProjectPipes();
+            console.log('Project pipes saved to localStorage');
+            
+            // Update UI - Force show project section and render
+            console.log('Adding pipes to project. Current project pipes count:', projectPipes.length);
+            
+            // Force show the project section immediately
+            const section = document.getElementById('projectPipesSection');
+            if (section && projectPipes.length > 0) {
+                section.style.display = 'block';
+                console.log('Forced project section to display: block');
+            }
+            
+            // Render project pipes
+            renderProjectPipes();
+            
+            // Re-render the main table
+            renderTable(getCurrentFilteredData());
+            
+            // Force scroll to project section if pipes were added
+            if (addedCount > 0) {
+                setTimeout(() => {
+                    const section = document.getElementById('projectPipesSection');
+                    if (section) {
+                        console.log('Scrolling to project section');
+                        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }, 200);
+            }
+            
+            // Show appropriate toast message
+            if (addedCount > 0 && skippedCount > 0) {
+                showToast(
+                    'Pipes Added to Project!',
+                    `${addedCount} new pipe${addedCount > 1 ? 's' : ''} added. ${skippedCount} pipe${skippedCount > 1 ? 's were' : ' was'} already in your project.`,
+                    'success'
+                );
+            } else if (addedCount > 0) {
+                showToast(
+                    'Pipes Added to Project!',
+                    `${addedCount} pipe${addedCount > 1 ? 's' : ''} added to your project list.`,
+                    'success'
+                );
+            } else if (skippedCount > 0) {
+                showToast(
+                    'No New Pipes Added',
+                    `All selected pipe${skippedCount > 1 ? 's are' : ' is'} already in your project.`,
+                    'info'
+                );
+            }
+        }
+        
+        // Get current filtered data (helper function)
+        function getCurrentFilteredData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const pipeTypeFilter = document.getElementById('pipeTypeFilter').value;
+
+            let filtered = pipeData;
+
+            // Filter by pipe type
+            if (pipeTypeFilter !== 'all') {
+                filtered = filtered.filter(pipe => pipe.type === pipeTypeFilter);
+            }
+
+            // Filter by search term
+            if (searchTerm) {
+                // Check if search term is a number (for size search)
+                const searchNumber = parseFloat(searchTerm);
+                const isNumericSearch = !isNaN(searchNumber) && searchTerm.match(/^[\d.]+$/);
+
+                filtered = filtered.filter(pipe => {
+                    // If it's a numeric search, ONLY match exact nominal size
+                    if (isNumericSearch) {
+                        return pipe.nominalSize === searchNumber;
+                    }
+                    
+                    // For text search, search in type and notes
+                    return (
+                        pipe.type.toLowerCase().includes(searchTerm) ||
+                        pipe.notes.toLowerCase().includes(searchTerm)
+                    );
+                });
+            }
+
+            return filtered;
+        }
+        
+        // Render project pipes section
+        function renderProjectPipes() {
+            console.log('renderProjectPipes called with', projectPipes.length, 'pipes');
+            
+            const section = document.getElementById('projectPipesSection');
+            const list = document.getElementById('projectPipesList');
+            const empty = document.getElementById('projectPipesEmpty');
+            const badge = document.getElementById('projectPipesBadge');
+            
+            // Check for essential elements (section, list, badge are required)
+            if (!section || !list || !badge) {
+                console.error('Missing essential project pipes DOM elements - DOM may not be ready yet');
+                console.log('section:', !!section, 'list:', !!list, 'badge:', !!badge);
+                
+                // Try again in a moment if DOM isn't ready
+                if (document.readyState !== 'complete') {
+                    console.log('DOM not ready, retrying renderProjectPipes in 100ms...');
+                    setTimeout(renderProjectPipes, 100);
+                }
+                return;
+            }
+            
+            // The empty element might not exist yet, so create it if needed
+            let emptyElement = empty;
+            if (!emptyElement) {
+                console.log('projectPipesEmpty not found, creating it...');
+                const emptyDiv = document.createElement('div');
+                emptyDiv.id = 'projectPipesEmpty';
+                emptyDiv.className = 'project-pipes-empty';
+                emptyDiv.textContent = 'No pipes selected for your project. Use the checkboxes below to add pipes to your project list.';
+                list.appendChild(emptyDiv);
+                emptyElement = emptyDiv;
+            }
+            
+            badge.textContent = projectPipes.length;
+            
+            if (projectPipes.length === 0) {
+                console.log('No project pipes, hiding section');
+                section.style.display = 'none';
+                if (emptyElement) {
+                    emptyElement.style.display = 'block';
+                }
+                list.innerHTML = '<div id="projectPipesEmpty" class="project-pipes-empty">No pipes selected for your project. Use the checkboxes below to add pipes to your project list.</div>';
+                return;
+            }
+            
+            // Always show section when there are pipes
+            console.log('Showing project section with', projectPipes.length, 'pipes');
+            section.style.display = 'block';
+            if (emptyElement) {
+                emptyElement.style.display = 'none';
+            }
+            
+            const pipeItemsHTML = projectPipes.map((pipe, index) => `
+                <div class="project-pipe-item">
+                    <div class="project-pipe-info">
+                        <div class="project-pipe-main">
+                            <div class="project-pipe-type">${pipe.type}</div>
+                            <div class="project-pipe-size">${pipe.nominalSize}" Pipe</div>
+                        </div>
+                        <div class="project-pipe-details">
+                            <div class="project-pipe-detail">
+                                <div class="project-pipe-detail-label">Inside Dia.</div>
+                                <div class="project-pipe-detail-value">${pipe.id.toFixed(3)}"</div>
+                            </div>
+                            <div class="project-pipe-detail">
+                                <div class="project-pipe-detail-label">Outside Dia.</div>
+                                <div class="project-pipe-detail-value">${pipe.od.toFixed(3)}"</div>
+                            </div>
+                            <div class="project-pipe-detail">
+                                <div class="project-pipe-detail-label">Wall Thick.</div>
+                                <div class="project-pipe-detail-value">${pipe.wallThickness.toFixed(3)}"</div>
+                            </div>
+                            <div class="project-pipe-detail">
+                                <div class="project-pipe-detail-label">Hole Size</div>
+                                <div class="project-pipe-detail-value project-pipe-hole">${pipe.holeSize}"</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="remove-project-pipe" onclick="removeFromProject(${index})">
+                        Remove
+                    </button>
+                </div>
+            `).join('');
+            
+            console.log('Generated HTML for', projectPipes.length, 'pipes:', pipeItemsHTML.length, 'characters');
+            list.innerHTML = pipeItemsHTML;
+            
+            // Update collapse button visibility
+            updateCollapseButtonVisibility();
+            
+            // Force a repaint
+            section.offsetHeight;
+        }
+        
+        // Remove pipe from project
+        function removeFromProject(index) {
+            const pipe = projectPipes[index];
+            const pipeInfo = `${pipe.type} ${pipe.nominalSize}"`;
+            
+            projectPipes.splice(index, 1);
+            saveProjectPipes();
+            renderProjectPipes();
+            
+            // Re-render table to update disabled checkboxes
+            renderTable(getCurrentFilteredData());
+            
+            showToast(
+                'Pipe Removed Successfully!',
+                `${pipeInfo} has been removed from your project list.`,
+                'success'
+            );
+        }
+        
+        // Clear all project pipes
+        function clearProjectPipes() {
+            if (projectPipes.length === 0) return;
+            
+            const pipeCount = projectPipes.length;
+            
+            // Clear immediately with nice toast notification
+            projectPipes.length = 0;
+            saveProjectPipes();
+            renderProjectPipes();
+            
+            // Re-render table to update disabled checkboxes
+            renderTable(getCurrentFilteredData());
+            
+            showToast(
+                'Project Cleared Successfully!',
+                `All ${pipeCount} pipe${pipeCount > 1 ? 's' : ''} removed from your project list.`,
+                'success'
+            );
+        }
+
+        // Debug function - you can call this from browser console
+        window.debugProjectPipes = function() {
+            console.log('=== DEBUG PROJECT PIPES ===');
+            console.log('projectPipes array:', projectPipes);
+            console.log('projectPipes length:', projectPipes.length);
+            console.log('localStorage projectPipes:', localStorage.getItem('projectPipes'));
+            
+            const section = document.getElementById('projectPipesSection');
+            console.log('Project section display:', section ? section.style.display : 'not found');
+            console.log('Project section visible:', section ? section.offsetHeight > 0 : 'not found');
+            
+            renderProjectPipes();
+        };
+
+        // Test function to manually add a pipe
+        window.testAddPipe = function() {
+            console.log('=== TEST ADD PIPE ===');
+            if (pipeData.length > 0) {
+                const testPipe = { ...pipeData[0] };
+                console.log('Adding test pipe:', testPipe);
+                projectPipes.push(testPipe);
+                saveProjectPipes();
+                renderProjectPipes();
+                console.log('Test pipe added. Project pipes count:', projectPipes.length);
+            } else {
+                console.log('No pipeData available');
+            }
+        };
+
+        // Wait for DOM to be fully loaded before initializing
+        function initializeApp() {
+            console.log('Initializing app...');
+            
+            // Event listeners
+            document.getElementById('searchInput').addEventListener('input', filterData);
+            document.getElementById('pipeTypeFilter').addEventListener('change', filterData);
+
+            // Initial setup
+            loadProjectPipes();
+            loadPipesFromDB();
+        }
+
+        // Toggle pipe table visibility
+        function togglePipeTable() {
+            const container = document.querySelector('.container');
+            const toolbar = document.querySelector('.toolbar');
+            const collapsedToolbar = document.getElementById('collapsedToolbar');
+            const infoSection = document.querySelector('.info-section');
+            const spreadsheetContainer = document.querySelector('.spreadsheet-container');
+            const stats = document.querySelector('.stats');
+            const collapseBtn = document.getElementById('collapseBtn');
+            
+            const isHidden = spreadsheetContainer.style.display === 'none';
+            
+            if (isHidden) {
+                // Show all sections (expanded mode)
+                container.classList.remove('collapsed-mode');
+                toolbar.style.display = 'flex';
+                collapsedToolbar.style.display = 'none';
+                infoSection.style.display = 'block';
+                spreadsheetContainer.style.display = 'block';
+                stats.style.display = 'flex';
+                collapseBtn.innerHTML = '📋 Hide Pipe List';
+                collapseBtn.classList.remove('expand-btn');
+            } else {
+                // Hide sections except project pipes (collapsed mode)
+                container.classList.add('collapsed-mode');
+                toolbar.style.display = 'none';
+                collapsedToolbar.style.display = 'block';
+                infoSection.style.display = 'none';
+                spreadsheetContainer.style.display = 'none';
+                stats.style.display = 'none';
+            }
+        }
+
+        // Add collapse button to toolbar when project pipes exist
+        function updateCollapseButtonVisibility() {
+            const collapseBtn = document.getElementById('collapseBtn');
+            const projectPipesSection = document.getElementById('projectPipesSection');
+            
+            if (projectPipes.length > 0) {
+                collapseBtn.style.display = 'inline-block';
+                // Make sure project pipes section is always visible
+                if (projectPipesSection) {
+                    projectPipesSection.style.display = 'block';
+                }
+            } else {
+                collapseBtn.style.display = 'none';
+                // Reset view if no project pipes
+                const spreadsheetContainer = document.querySelector('.spreadsheet-container');
+                if (spreadsheetContainer.style.display === 'none') {
+                    togglePipeTable(); // This will show everything again
+                }
+            }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            // DOM is already loaded
+            initializeApp();
+        }
     </script>
 </body>
 </html>
